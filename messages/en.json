@@ -1,0 +1,13 @@
+{
+  "common": {
+    "brand": "TEDx Mukalla Youth",
+    "title": "Coming Soon, Stay Tuned!",
+    "description": "Stay tuned for the event date, speakers, and registration details."
+  },
+  "nav": {
+    "switchLanguage": "العربية",
+    "theme": {
+      "toggle": "Toggle theme"
+    }
+  }
+}
