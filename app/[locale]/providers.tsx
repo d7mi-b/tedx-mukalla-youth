@@ -18,7 +18,7 @@ export function LocaleProviders({
 }) {
   return (
     <NextIntlClientProvider locale={locale} messages={messages} timeZone={timeZone}>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
         <TooltipProvider>{children}</TooltipProvider>
       </ThemeProvider>
     </NextIntlClientProvider>

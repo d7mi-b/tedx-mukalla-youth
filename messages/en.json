@@ -2,12 +2,31 @@
   "common": {
     "brand": "TEDx Mukalla Youth",
     "title": "Coming Soon, Stay Tuned!",
-    "description": "Stay tuned for the event date, speakers, and registration details."
+    "description": "A platform for inspiring ideas and young voices from Mukalla to the world. We share ideas, spark conversation, and inspire change.",
+    "follow-us": "Stay tuned for the event date, speakers, and registration details."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "We couldn’t find the page you’re looking for.",
+    "home": "Back to home"
+  },
+  "contact": {
+    "title": "Contact us",
+    "email": "Email",
+    "phone": "Phone"
   },
   "nav": {
     "switchLanguage": "العربية",
     "theme": {
       "toggle": "Toggle theme"
     }
+  },
+  "social": {
+    "instagram": "Follow TEDx Mukalla Youth on Instagram",
+    "facebook": "Follow TEDx Mukalla Youth on Facebook",
+    "linkedin": "Follow TEDx Mukalla Youth on LinkedIn",
+    "x": "Follow TEDx Mukalla Youth on X",
+    "youtube": "Follow TEDx Mukalla Youth on YouTube",
+    "tiktok": "Follow TEDx Mukalla Youth on TikTok"
   }
 }
