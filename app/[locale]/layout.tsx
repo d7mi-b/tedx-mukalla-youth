@@ -16,28 +16,33 @@ export async function generateMetadata({
   const t = await getTranslations({ locale });
   const siteName = t("common.brand");
   const url = getLandingUrl(locale);
+  const title = `${t("common.title")} | ${siteName}`;
+  const description = t("common.description");
+  const sharingImage = {
+    url: "/assets/social-card.png",
+    type: "image/png",
+    width: 1200,
+    height: 630,
+    alt: siteName,
+  };
 
   return {
     metadataBase: new URL(siteUrl),
-    title: `${t("common.title")} | ${siteName}`,
-    description: t("common.description"),
+    title,
+    description,
     openGraph: {
-      title: `${t("common.title")} | ${siteName}`,
-      description: t("common.description"),
+      title,
+      description,
+      siteName,
       url,
       type: "website",
-      images: [
-        {
-          url: "/logo.svg",
-          alt: t("common.brand"),
-        },
-      ],
+      images: [sharingImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${t("common.title")} | ${siteName}`,
-      description: t("common.description"),
-      images: ["/logo.svg"],
+      title,
+      description,
+      images: [sharingImage],
     },
     alternates: {
       canonical: url,
