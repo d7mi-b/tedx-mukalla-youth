@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import localFont from "next/font/local";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link, hasSupportedLocale } from "@/i18n/routing";
+import { hasSupportedLocale } from "@/i18n/routing";
 import { getLanguageAlternates, getLocalizedUrl } from "@/config/site";
 import { notFound } from "next/navigation";
 import { AgendaTimeline } from "./timeline";
@@ -67,12 +67,12 @@ export default async function AgendaPage({
   return (
     <main className={`${notoKufi.variable} ${styles.page}`} aria-labelledby="agenda-title">
       <header className={styles.header}>
-        <Link href="/" className={styles.logo} aria-label={t("home")}>
+        <div className={styles.logo}>
           <Image src="/assets/agenda/logo-light.svg" alt="TEDx Mukalla Youth" width={480} height={41.0214} priority className={styles.logoLightDesktop} />
           <Image src="/assets/agenda/logo-dark.svg" alt="TEDx Mukalla Youth" width={480} height={41.0214} priority className={styles.logoDarkDesktop} />
           <Image src="/assets/agenda/logo-light-mobile.svg" alt="TEDx Mukalla Youth" width={220} height={18.8015} priority className={styles.logoLightMobile} />
           <Image src="/assets/agenda/logo-dark-mobile.svg" alt="TEDx Mukalla Youth" width={220} height={18.8015} priority className={styles.logoDarkMobile} />
-        </Link>
+        </div>
         <h1 id="agenda-title" className={styles.heading} dir={locale === "ar" ? "rtl" : "ltr"}>
           {t("titleLead")}{" "}<br className={styles.headingBreak} />{t("titleEvent")}
         </h1>
