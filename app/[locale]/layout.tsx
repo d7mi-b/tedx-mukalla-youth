@@ -3,7 +3,7 @@ import { getMessages, getTimeZone, getTranslations, setRequestLocale } from "nex
 import { notFound } from "next/navigation";
 import { hasSupportedLocale, routing } from "@/i18n/routing";
 import "../globals.css";
-import { getLandingUrl, siteUrl } from "@/config/site";
+import { getLandingUrl, getLanguageAlternates, siteUrl } from "@/config/site";
 import { LocaleProviders } from "./providers";
 
 export async function generateMetadata({
@@ -46,10 +46,7 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: url,
-      languages: {
-        en: getLandingUrl("en"),
-        ar: getLandingUrl("ar"),
-      },
+      languages: getLanguageAlternates(),
     },
   };
 }

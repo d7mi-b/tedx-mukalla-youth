@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import localFont from "next/font/local";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/routing";
-import { siteUrl } from "@/config/site";
+import { Link, hasSupportedLocale } from "@/i18n/routing";
+import { getLanguageAlternates, getLocalizedUrl } from "@/config/site";
+import { notFound } from "next/navigation";
 import { AgendaTimeline } from "./timeline";
 import { agendaSchedule } from "./schedule";
 import styles from "./agenda.module.css";
@@ -20,14 +21,15 @@ const notoKufi = localFont({
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasSupportedLocale(locale)) notFound();
   const t = await getTranslations({ locale, namespace: "agenda" });
-  const url = `${siteUrl}${locale === "ar" ? "/ar" : ""}/agenda`;
+  const url = getLocalizedUrl(locale, "/agenda");
   return {
     title: t("pageTitle"),
     description: t("description"),
     alternates: {
       canonical: url,
-      languages: { en: `${siteUrl}/agenda`, ar: `${siteUrl}/ar/agenda` },
+      languages: getLanguageAlternates("/agenda"),
     },
     openGraph: {
       title: t("pageTitle"),
