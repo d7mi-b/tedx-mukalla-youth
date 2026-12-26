@@ -1,7 +1,49 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import localFont from "next/font/local";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PublicPage } from "@/components/public/public-page";
+import { siteUrl } from "@/config/site";
+import { AgendaTimeline } from "./timeline";
+import { agendaSchedule } from "./schedule";
+import styles from "./agenda.module.css";
 
-export default async function Home({
+const notoKufi = localFont({
+  src: [
+    { path: "../../../public/fonts/noto-kufi-arabic/regular.ttf", weight: "400" },
+    { path: "../../../public/fonts/noto-kufi-arabic/medium.ttf", weight: "500" },
+    { path: "../../../public/fonts/noto-kufi-arabic/bold.ttf", weight: "700" },
+  ],
+  display: "swap",
+  variable: "--font-agenda",
+});
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "agenda" });
+  const url = `${siteUrl}${locale === "ar" ? "/ar" : ""}/agenda`;
+  return {
+    title: t("pageTitle"),
+    description: t("description"),
+    alternates: {
+      canonical: url,
+      languages: { en: `${siteUrl}/agenda`, ar: `${siteUrl}/ar/agenda` },
+    },
+    openGraph: {
+      title: t("pageTitle"),
+      description: t("description"),
+      url,
+      images: ["/assets/social-card.png"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("pageTitle"),
+      description: t("description"),
+      images: ["/assets/social-card.png"],
+    },
+  };
+}
+
+export default async function AgendaPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -10,12 +52,29 @@ export default async function Home({
   setRequestLocale(locale);
 
   const t = await getTranslations("agenda");
+  const items = agendaSchedule.map((entry) => ({
+    ...entry,
+    title: t(`items.${entry.id}`),
+    // These two mobile line breaks are intentional in the Figma layout.
+    titleLines: locale === "ar" && (entry.id === "structure" || entry.id === "team")
+      ? [t(`mobileLines.${entry.id}.first`), t(`mobileLines.${entry.id}.second`)]
+      : undefined,
+  }));
 
   return (
-    <PublicPage>
-      <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl dark:text-zinc-50">
-        {t("title")}
-      </h1>
-    </PublicPage>
+    <main className={`${notoKufi.variable} ${styles.page}`} aria-labelledby="agenda-title">
+      <header className={styles.header}>
+        <div className={styles.logo}>
+          <Image src="/assets/agenda/logo-light.svg" alt="TEDx Mukalla Youth" width={480} height={41.0214} priority className={styles.logoLightDesktop} />
+          <Image src="/assets/agenda/logo-dark.svg" alt="TEDx Mukalla Youth" width={480} height={41.0214} priority className={styles.logoDarkDesktop} />
+          <Image src="/assets/agenda/logo-light-mobile.svg" alt="TEDx Mukalla Youth" width={220} height={18.8015} priority className={styles.logoLightMobile} />
+          <Image src="/assets/agenda/logo-dark-mobile.svg" alt="TEDx Mukalla Youth" width={220} height={18.8015} priority className={styles.logoDarkMobile} />
+        </div>
+        <h1 id="agenda-title" className={styles.heading} dir={locale === "ar" ? "rtl" : "ltr"}>
+          {t("titleLead")}{" "}<br className={styles.headingBreak} />{t("titleEvent")}
+        </h1>
+      </header>
+      <AgendaTimeline items={items} toLabel={t("to")} />
+    </main>
   );
 }
