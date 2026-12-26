@@ -44,5 +44,8 @@
     "frameError": "تعذّر تحميل إطار الصورة.",
     "canvasLabel": "معاينة الصورة الشخصية داخل الإطار",
     "downloadFilename": "tedx-mukalla-framed.png"
+  },
+  "agenda": {
+    "title": "الأجندة"
   }
 }

@@ -44,5 +44,8 @@
     "frameError": "Could not load the frame overlay.",
     "canvasLabel": "Framed profile picture preview",
     "downloadFilename": "tedx-mukalla-framed.png"
+  },
+  "agenda": {
+    "title": "Agenda"
   }
 }
