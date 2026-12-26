@@ -28,5 +28,21 @@
     "x": "Follow TEDx Mukalla Youth on X",
     "youtube": "Follow TEDx Mukalla Youth on YouTube",
     "tiktok": "Follow TEDx Mukalla Youth on TikTok"
+  },
+  "framer": {
+    "title": "Frame Your Profile Picture",
+    "subtitle": "Upload your photo, adjust its position, and download it with the TEDx Mukalla Youth frame.",
+    "dropzone": "Click to upload or drag and drop your photo",
+    "formats": "PNG, JPG, or WebP",
+    "dragHint": "Drag the image to reposition",
+    "zoom": "Zoom",
+    "changePhoto": "Change photo",
+    "reset": "Reset",
+    "download": "Download image",
+    "invalidFile": "Please select a valid image file (PNG, JPG, or WebP).",
+    "loadError": "Could not load the image. Please try another file.",
+    "frameError": "Could not load the frame overlay.",
+    "canvasLabel": "Framed profile picture preview",
+    "downloadFilename": "tedx-mukalla-framed.png"
   }
 }

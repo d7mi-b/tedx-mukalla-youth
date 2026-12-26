@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FollowUs } from "@/components/public/follow-us";
 import { PublicPage } from "@/components/public/public-page";
+import ImageFramer from "@/features/image-framer/components/image-framer";
 
 export default async function Home({
   params,
@@ -18,6 +19,8 @@ export default async function Home({
         {t("title")}
       </h1>
       <FollowUs />
+
+      <ImageFramer />
     </PublicPage>
   );
 }
