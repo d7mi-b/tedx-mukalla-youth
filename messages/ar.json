@@ -46,6 +46,33 @@
     "downloadFilename": "tedx-mukalla-framed.png"
   },
   "agenda": {
-    "title": "الأجندة"
+    "title": "الأجندة",
+    "pageTitle": "أجندة حفل تدشين المتطوعين | تيدكس شباب المكلا",
+    "description": "تعرّف على فقرات حفل تدشين متطوعي تيدكس شباب المكلا وأوقاتها.",
+    "titleLead": "أجندة حفل",
+    "titleEvent": "تدشين المتطوعين",
+    "home": "العودة إلى الرئيسية",
+    "to": "إلى",
+    "items": {
+      "reception": "استقبال الحضور",
+      "opening": "افتتاح الحفل",
+      "quran": "القرآن الكريم",
+      "reportage": "ريبورتاج",
+      "introduction": "التعريف بالحدث",
+      "structure": "عرض الهيكلة التنظيمية لتيدكس",
+      "audioIdentity": "إطلاق الهوية الصوتية",
+      "visualIdentity": "إطلاق الهوية البصرية",
+      "website": "إطلاق الموقع الإلكتروني",
+      "performanceOne": "فقرة فنية",
+      "discussion": "الجلسة الحوارية",
+      "localAuthority": "كلمة السلطة المحلية",
+      "performanceTwo": "فقرة فنية",
+      "team": "عرض مهام فريق تيدكس المكلا",
+      "closing": "اختتام الحفل"
+    },
+    "mobileLines": {
+      "structure": { "first": "عرض الهيكلة التنظيمية", "second": "لتيدكس" },
+      "team": { "first": "عرض مهام فريق", "second": "تيدكس المكلا" }
+    }
   }
 }

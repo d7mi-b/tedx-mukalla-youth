@@ -1,0 +1,17 @@
+export const agendaSchedule = [
+  { id: "reception", start: "04:00", end: "06:00" },
+  { id: "opening", start: "06:00", end: "06:04" },
+  { id: "quran", start: "06:04", end: "06:07" },
+  { id: "reportage", start: "06:07", end: "06:11" },
+  { id: "introduction", start: "06:11", end: "06:18" },
+  { id: "structure", start: "06:18", end: "06:21" },
+  { id: "audioIdentity", start: "06:21", end: "06:28" },
+  { id: "visualIdentity", start: "06:28", end: "06:39" },
+  { id: "website", start: "06:39", end: "06:44" },
+  { id: "performanceOne", start: "06:44", end: "06:49" },
+  { id: "discussion", start: "06:49", end: "07:08" },
+  { id: "localAuthority", start: "07:08", end: "07:18" },
+  { id: "performanceTwo", start: "07:18", end: "07:25" },
+  { id: "team", start: "07:25", end: "07:37" },
+  { id: "closing", start: "07:37", end: "07:40" },
+] as const;
