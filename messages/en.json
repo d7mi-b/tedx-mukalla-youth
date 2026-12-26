@@ -47,9 +47,6 @@
     "canvasLabel": "Framed profile picture preview",
     "downloadFilename": "tedx-mukalla-framed.png"
   },
-  "agenda": {
-    "title": "Agenda"
-  },
   "landing": {
     "story": "The Abbara story",
     "about": "About the event",
@@ -107,6 +104,32 @@
         "first": "Ideas worth",
         "emphasis": "crossing"
       }
+    }
+  },
+  "agenda": {
+    "title": "Agenda",
+    "pageTitle": "Volunteer Launch Agenda | TEDx Mukalla Youth",
+    "description": "Explore the schedule for the TEDx Mukalla Youth volunteer launch ceremony.",
+    "titleLead": "Ceremony agenda",
+    "titleEvent": "Volunteer launch",
+    "home": "Back to home",
+    "to": "to",
+    "items": {
+      "reception": "Guest reception",
+      "opening": "Opening ceremony",
+      "quran": "Holy Quran recitation",
+      "reportage": "Reportage",
+      "introduction": "Introducing the event",
+      "structure": "TEDx organizational structure",
+      "audioIdentity": "Sonic identity launch",
+      "visualIdentity": "Visual identity launch",
+      "website": "Website launch",
+      "performanceOne": "Artistic performance",
+      "discussion": "Panel discussion",
+      "localAuthority": "Local authority address",
+      "performanceTwo": "Artistic performance",
+      "team": "TEDx Mukalla team responsibilities",
+      "closing": "Closing ceremony"
     }
   }
 }

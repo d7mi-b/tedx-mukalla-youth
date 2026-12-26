@@ -1,0 +1,126 @@
+.page {
+  --agenda-bg: #fff;
+  --agenda-text: #000;
+  --agenda-upcoming: #707070;
+  --agenda-line: #d9d9d9;
+  --agenda-red: #eb0028;
+  --line-height: 50px;
+  --line-width: 1px;
+  --timeline-gap: 16px;
+  --entry-gap: 4px;
+  --name-size: 24px;
+  --name-leading: 1.8958333333;
+  --time-size: 16px;
+  --time-leading: 1.9;
+  --time-weight: 500;
+  min-height: 100svh;
+  padding: 40px 24px 80px;
+  background: var(--agenda-bg);
+  color: var(--agenda-text);
+  font-family: var(--font-agenda), sans-serif;
+  font-weight: 700;
+}
+
+:global(.dark) .page {
+  --agenda-bg: #000;
+  --agenda-text: #fff;
+  --agenda-upcoming: #808080;
+  --agenda-line: #333;
+  --line-height: 80px;
+  --line-width: 2px;
+  --entry-gap: 2px;
+  --name-size: 28px;
+  --name-leading: 1.4;
+  --time-leading: 1.5;
+  --time-weight: 700;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+.logo { display: block; flex-shrink: 0; width: 220px; max-width: 100%; }
+.logo img { width: 100%; height: auto; }
+.logo:focus-visible { outline: 2px solid var(--agenda-red); outline-offset: 8px; }
+.logoLightDesktop, .logoDarkDesktop, .logoDarkMobile { display: none; }
+.logoLightMobile { display: block; }
+:global(.dark) .logoLightMobile { display: none; }
+:global(.dark) .logoDarkMobile { display: block; }
+.heading {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.9;
+  text-align: start;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+:global(.dark) .heading { font-size: 38px; line-height: 1.3; }
+.timeline { list-style: none; padding: 0; margin: 32px 0 0; }
+.item { display: flex; flex-direction: column; align-items: center; gap: var(--timeline-gap); }
+.item + .item { margin-top: var(--timeline-gap); }
+.line {
+  width: var(--line-width);
+  height: var(--line-height);
+  flex-shrink: 0;
+  background: var(--agenda-line);
+  overflow: hidden;
+}
+.line span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--agenda-red);
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top;
+}
+.entry { display: flex; flex-direction: column; align-items: center; gap: var(--entry-gap); max-width: 100%; text-align: center; }
+.time, .name { margin: 0; color: var(--agenda-text); transition: color 300ms ease-out; }
+.time { font-size: var(--time-size); line-height: var(--time-leading); font-weight: var(--time-weight); white-space: nowrap; }
+.name { font-size: var(--name-size); line-height: var(--name-leading); font-weight: 700; overflow-wrap: break-word; max-width: 100%; }
+.item[data-state="upcoming"] .time, .item[data-state="upcoming"] .name { color: var(--agenda-upcoming); }
+.item[data-state="current"] .time { color: var(--agenda-red); }
+
+@media (width < 390px) {
+  :global(.dark) .heading { font-size: 9.6vw; }
+  .heading { font-size: 8.2vw; }
+}
+@media (width >= 768px) {
+  .page {
+    --line-height: 140px;
+    --line-width: 2px;
+    --timeline-gap: 24px;
+    --entry-gap: 8px;
+    --name-size: clamp(28px, 3.333333vw, 48px);
+    --name-leading: 1.8958333333;
+    --time-size: clamp(16px, 1.388889vw, 20px);
+    --time-leading: 1.9;
+    --time-weight: 400;
+    padding: 64px clamp(40px, 5.555556vw, 80px) 140px;
+  }
+  :global(.dark) .page {
+    --line-height: 140px;
+    --timeline-gap: 28px;
+    --entry-gap: 4px;
+    --name-size: clamp(28px, 3.333333vw, 48px);
+    --name-leading: 1.8958333333;
+    --time-leading: 1.9;
+    --time-weight: 400;
+  }
+  .header { flex-direction: row; direction: ltr; align-items: center; justify-content: space-between; gap: 48px; }
+  :global(.dark) .header { align-items: flex-start; gap: 24px; }
+  .logo { width: min(33.333333vw, 480px); }
+  .logoLightMobile, :global(.dark) .logoDarkMobile { display: none; }
+  .logoLightDesktop { display: block; }
+  :global(.dark) .logoLightDesktop { display: none; }
+  :global(.dark) .logoDarkDesktop { display: block; }
+  .heading { flex: 1; font-size: clamp(32px, 3.888889vw, 56px); text-align: right; }
+  :global(.dark) .heading { flex: initial; font-size: clamp(38px, 6.111111vw, 88px); }
+  .headingBreak, .mobileBreak { display: none; }
+  :global(.dark) .headingBreak { display: initial; }
+  .timeline { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .time, .name { transition: none; }
+}
