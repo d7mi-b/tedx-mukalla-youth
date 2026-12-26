@@ -1,0 +1,14 @@
+.action[data-size="lg"] {
+  min-height: 66px;
+  min-width: min(200px, 100%);
+  padding: 25px clamp(24px, 10vw, 44px) 13px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 20px;
+}
+.upload { width: min(320px, 100%); }
+.download { flex: 1 1 200px; }
+@media (max-width: 480px) {
+  .download { flex: 1 1 100%; }
+}

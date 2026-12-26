@@ -1,11 +1,16 @@
 "use client";
 
+import { useId } from "react";
 import { useTranslations } from "next-intl";
 import { Download, Move, RotateCcw, Upload, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TedxButton } from "@/components/tedx-button";
+import { cn } from "@/lib/utils";
+import styles from "../styles/image-framer.module.css";
 import { MAX_ZOOM, MIN_ZOOM, ZOOM_STEP } from "../lib/canvas";
 
 interface FramerControlsProps {
+  variant?: "default" | "landing";
   zoom: number;
   canReset: boolean;
   onZoomChange: (zoom: number) => void;
@@ -15,6 +20,7 @@ interface FramerControlsProps {
 }
 
 export function FramerControls({
+  variant = "default",
   zoom,
   canReset,
   onZoomChange,
@@ -23,6 +29,9 @@ export function FramerControls({
   onReset,
 }: FramerControlsProps) {
   const t = useTranslations("framer");
+  const zoomId = useId();
+  const isLanding = variant === "landing";
+  const DownloadButton = isLanding ? TedxButton : Button;
 
   return (
     <div className="mt-5 space-y-4">
@@ -33,11 +42,11 @@ export function FramerControls({
 
       <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 px-3.5 py-2.5">
         <ZoomIn aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-        <label htmlFor="framer-zoom" className="sr-only">
+        <label htmlFor={zoomId} className="sr-only">
           {t("zoom")}
         </label>
         <input
-          id="framer-zoom"
+          id={zoomId}
           type="range"
           min={MIN_ZOOM}
           max={MAX_ZOOM}
@@ -52,15 +61,15 @@ export function FramerControls({
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-2.5">
-        <Button
+        <DownloadButton
           type="button"
           size="lg"
           onClick={onDownload}
-          className="min-w-40 flex-1 text-white"
+          className={cn("min-w-40 flex-1 text-white", isLanding && styles.action, isLanding && styles.download)}
         >
           <Download aria-hidden="true" className="size-4" />
           {t("download")}
-        </Button>
+        </DownloadButton>
         <Button type="button" variant="outline" size="lg" onClick={onChangePhoto}>
           <Upload aria-hidden="true" className="size-4" />
           {t("changePhoto")}

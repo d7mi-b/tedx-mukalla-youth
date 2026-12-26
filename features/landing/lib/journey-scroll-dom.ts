@@ -1,0 +1,70 @@
+import { ARTBOARD, clamp, LAST_STAGE, storyPresentation, journeyTravelDistance, type JourneyMotion } from "./journey-motion";
+
+export type JourneyViewport = { width: number; height: number };
+export type JourneyGeometry = JourneyViewport & { top: number; distance: number; viewportHeight: number; desktop: boolean };
+export const DEFAULT_JOURNEY_VIEWPORT: JourneyViewport = {
+  width: ARTBOARD.width,
+  height: ARTBOARD.height,
+};
+
+export function measureJourney(track: HTMLElement, stage: HTMLElement, scene: HTMLElement): JourneyGeometry {
+  const bounds = track.getBoundingClientRect();
+  return {
+    top: bounds.top + window.scrollY,
+    distance: Math.max(1, bounds.height - stage.clientHeight),
+    width: scene.clientWidth,
+    height: Math.max(1, scene.clientHeight),
+    viewportHeight: stage.clientHeight,
+    desktop: window.matchMedia("(min-width: 1200px)").matches,
+  };
+}
+
+type JourneyLayers = {
+  scene: HTMLElement;
+  island: HTMLElement | null;
+  city: HTMLElement | null;
+  ferry: HTMLElement | null;
+  narrative: HTMLElement | null;
+  progress: HTMLElement | null;
+};
+
+function findLayer(scene: HTMLElement, layer: keyof Omit<JourneyLayers, "scene">) {
+  return scene.querySelector<HTMLElement>(`[data-journey-layer="${layer}"]`);
+}
+
+export function collectJourneyLayers(scene: HTMLElement): JourneyLayers {
+  return {
+    scene,
+    island: findLayer(scene, "island"),
+    city: findLayer(scene, "city"),
+    ferry: findLayer(scene, "ferry"),
+    narrative: findLayer(scene, "narrative"),
+    progress: findLayer(scene, "progress"),
+  };
+}
+
+function setMotionProperty(element: HTMLElement | null, name: string, value: string) {
+  if (element && element.style.getPropertyValue(name) !== value) {
+    element.style.setProperty(name, value);
+  }
+}
+
+export function applyJourneyMotion(layers: JourneyLayers, motion: JourneyMotion, progress: number) {
+  const story = storyPresentation(motion.position, motion.stage);
+  setMotionProperty(layers.island, "--journey-island-x", motion.islandOffset + "px");
+  setMotionProperty(layers.city, "--journey-city-x", motion.cityOffset + "px");
+  setMotionProperty(layers.ferry, "--journey-ferry-x", motion.ferryOffset + "px");
+  setMotionProperty(layers.ferry, "--journey-ferry-y", motion.ferryLift + "px");
+  setMotionProperty(layers.narrative, "--journey-story-opacity", String(story.opacity));
+  setMotionProperty(layers.narrative, "--journey-story-x", story.translateX + "px");
+
+  if (!layers.progress?.isConnected && motion.stage > 0) {
+    layers.progress = findLayer(layers.scene, "progress");
+  }
+  setMotionProperty(layers.progress, "--journey-progress", String(progress));
+  setMotionProperty(layers.progress, "--journey-progress-left", (1 - progress) * 100 + "%");
+}
+
+export function journeyStageScrollTarget(geometry: JourneyGeometry, index: number) {
+  return geometry.top + clamp(index / LAST_STAGE) * journeyTravelDistance(geometry.distance, geometry.viewportHeight, geometry.desktop);
+}

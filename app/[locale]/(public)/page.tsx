@@ -1,26 +1,24 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { FollowUs } from "@/components/public/follow-us";
-import { PublicPage } from "@/components/public/public-page";
-import ImageFramer from "@/features/image-framer/components/image-framer";
+import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { hasSupportedLocale } from "@/i18n/routing";
+import { getLandingContent } from "@/features/landing/lib/get-landing-content";
+import { JourneySection } from "@/features/landing/components/journey-section";
+import { AboutSection } from "@/features/landing/components/about-section";
+import { JoinSection } from "@/features/landing/components/join-section";
+import { LandingFooter } from "@/features/landing/components/landing-footer";
+import layout from "@/features/landing/styles/landing-layout.module.css";
 
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  if (!hasSupportedLocale(locale)) notFound();
   setRequestLocale(locale);
-
-  const t = await getTranslations("common");
-
+  const content = await getLandingContent();
   return (
-    <PublicPage>
-      <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl dark:text-zinc-50">
-        {t("title")}
-      </h1>
-      <FollowUs />
-
-      <ImageFramer />
-    </PublicPage>
+    <main className={layout.landingRoot}>
+      <JourneySection content={content} />
+      <AboutSection content={content} />
+      <JoinSection content={content} />
+      <LandingFooter content={content} direction={locale === "ar" ? "rtl" : "ltr"} />
+    </main>
   );
 }

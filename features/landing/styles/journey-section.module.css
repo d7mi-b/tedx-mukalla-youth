@@ -1,0 +1,62 @@
+.track {
+  height: 850svh;
+  overflow-anchor: none;
+}
+.staticSequence {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { height: auto; }
+  .stage { position: relative; }
+  .staticSequence { display: block; }
+}
+
+.heroNarrative,
+.storyNarrative {
+  position: absolute;
+  z-index: 1;
+  opacity: var(--journey-story-opacity, 1);
+  will-change: transform, opacity;
+}
+.heroNarrative {
+  inset-inline: 0;
+  top: 10.92%;
+  transform: translate3d(var(--journey-story-x, 0px), 0, 0);
+}
+.storyNarrative {
+  width: max-content;
+  max-width: 90%;
+  transform: translate3d(calc(-50% + var(--journey-story-x, 0px)), 0, 0);
+}
+
+.stage {
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  overflow: clip;
+}
+.scene {
+  contain: paint;
+  overflow: clip;
+}
+.narrative { position: absolute; inset: 0; pointer-events: none; }
+.heroNarrative,
+.storyNarrative { pointer-events: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .track[data-journey-pin="active"] .stage {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2;
+  }
+  .track[data-journey-pin="landing"] .stage {
+    position: fixed;
+    inset: 0 0 auto;
+    transform: translate3d(0, var(--journey-landing-y, 0px), 0);
+    z-index: 2;
+  }
+  .track[data-journey-pin="after"] .stage {
+    position: absolute;
+    inset: auto 0 0;
+  }
+}

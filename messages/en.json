@@ -30,6 +30,8 @@
     "tiktok": "Follow TEDx Mukalla Youth on TikTok"
   },
   "framer": {
+    "upload": "Upload your photo",
+    "close": "Close",
     "title": "Frame Your Profile Picture",
     "subtitle": "Upload your photo, adjust its position, and download it with the TEDx Mukalla Youth frame.",
     "dropzone": "Click to upload or drag and drop your photo",
@@ -47,5 +49,64 @@
   },
   "agenda": {
     "title": "Agenda"
+  },
+  "landing": {
+    "story": "The Abbara story",
+    "about": "About the event",
+    "join": "Join us",
+    "heroTitle": "Ideas worth crossing",
+    "heroDescription": "On the TEDxMukalla Youth stage, young people share stories and ideas from Mukalla that deserve to reach the world.",
+    "discoverStory": "Discover Abbara",
+    "scrollHint": "Scroll down to sail with us",
+    "skip": "Skip the journey",
+    "city": "Mukalla",
+    "island": "Island",
+    "location": "Mukalla, Hadramout",
+    "discoverEvent": "Explore the event",
+    "galleryCaption": "Mukalla Bay",
+    "memory": "From Mukalla's memory",
+    "aboutTitle": "Welcome to Mukalla",
+    "aboutDescription": "On this coast, the ferry carries fishermen to their boats. Today TEDxMukalla Youth carries the voices of Mukalla's youth to those waiting to hear their stories.",
+    "faqTitle": "What is TEDx?",
+    "faqDescription": "Local, independently organized gatherings licensed by TED to spread ideas worth sharing. In Mukalla, the event brings young people together to share experiences with their city.",
+    "joinTitle": "Now, it's your turn to cross!",
+    "joinDescription": "Everyone has a story, and every crossing has a beginning. Make your photo part of the Abbara journey and share the excitement with your friends.",
+    "upload": "Upload your photo",
+    "downloadHint": "Download your photo in the Abbara identity",
+    "footerDescription": "From Mukalla's coast, Abbara carries the ideas and experiences of its youth from person to person and from Mukalla to the world.",
+    "footerTitle": "Ideas worth crossing",
+    "footerCreditTeam": "By the TEDxMukalla Youth team",
+    "footerCreditPlace": "Made with love in Mukalla",
+    "footerRights": "© 2026 TEDxMukalla Youth. All rights reserved.",
+    "footerLicense": "This independently organized event is operated under license from TED.",
+    "explore": "Explore Abbara",
+    "home": "Home",
+    "followTitle": "Stay connected",
+    "followDescription": "Follow us for event news, speakers, and journey details.",
+    "stages": {
+      "shore": {
+        "first": "Every idea starts",
+        "emphasis": "on a shore"
+      },
+      "people": {
+        "first": "In Mukalla, the ferry carries",
+        "emphasis": "people of the sea",
+        "last": "from shore to their boats"
+      },
+      "ideas": {
+        "first": "As the ferry crosses the sea",
+        "emphasis": "ideas cross",
+        "last": "from one mind to another"
+      },
+      "dream": {
+        "first": "An idea may begin as a dream",
+        "emphasis": "but it can",
+        "last": "make a change"
+      },
+      "arrival": {
+        "first": "Ideas worth",
+        "emphasis": "crossing"
+      }
+    }
   }
 }

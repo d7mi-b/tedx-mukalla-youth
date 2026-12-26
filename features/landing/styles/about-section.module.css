@@ -1,0 +1,11 @@
+.section {
+  min-height: 0;
+  padding-block: 80px;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    min-height: 71.111111vw;
+    padding-block: 6.944444vw;
+  }
+}

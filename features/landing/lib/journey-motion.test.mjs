@@ -1,0 +1,57 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { journeyHandoff, journeyMotion, journeyTravelDistance, storyMessagePosition, storyPresentation } from "./journey-motion.ts";
+
+test("six scroll stages work in both directions and stay stable when paused", () => {
+  for (const [width, height] of [[1440,1024],[1920,1000],[1366,688],[390,759]]) {
+    const forward = Array.from({ length: 6 }, (_, index) => journeyMotion(index / 5, width, height).stage);
+    const backward = Array.from({ length: 6 }, (_, index) => journeyMotion(1 - index / 5, width, height).stage);
+    assert.deepEqual(forward, [0,1,2,3,4,5]);
+    assert.deepEqual(backward, [5,4,3,2,1,0]);
+    assert.deepEqual(journeyMotion(0.45,width,height), journeyMotion(0.45,width,height));
+  }
+});
+
+test("story text holds full opacity for its reading span", () => {
+  for (const offset of [-0.35,-0.18,0,0.18,0.35]) {
+    assert.equal(storyPresentation(2 + offset, 2).opacity, 1);
+  }
+  assert.ok(storyPresentation(2.49, 2).opacity >= 0.55);
+  assert.ok(storyPresentation(2.49, 2).opacity < 0.8);
+});
+
+test("island leaves and city arrives monotonically across viewport sizes", () => {
+  for (const [width,height] of [[1440,1024],[1920,1000],[1366,688],[390,759]]) {
+    const frames = Array.from({ length: 101 }, (_,index)=>journeyMotion(index/100,width,height));
+    for (const frame of frames) for(const value of Object.values(frame)) assert.ok(Number.isFinite(value));
+    for (let index=1; index<frames.length;index++) {
+      assert.ok(frames[index].islandOffset>=frames[index-1].islandOffset);
+      assert.ok(frames[index].cityOffset>=frames[index-1].cityOffset);
+    }
+    assert.equal(frames[0].islandOffset, frames[0].edgeOffset);
+  }
+});
+
+test("story message positions match Figma frame coordinates and scale horizontally", () => {
+  assert.deepEqual(storyMessagePosition(1,1440,1024),{left:457.5,top:350});
+  assert.deepEqual(storyMessagePosition(5,1440,1024),{left:720.5,top:380});
+  assert.equal(storyMessagePosition(1,1920,1000).left,610);
+  assert.equal(storyMessagePosition(1,390,759).left,195);
+});
+
+test("desktop arrives before release and eases naturally into the following section", () => {
+  const distance = 8100;
+  const viewport = 1080;
+  const arrival = journeyTravelDistance(distance, viewport, true);
+  assert.ok(arrival < distance);
+  assert.deepEqual(journeyHandoff(arrival, distance, viewport, true), { pin: "active", progress: 1, landingY: 0 });
+  const start = journeyHandoff(distance, distance, viewport, true);
+  assert.equal(start.pin, "landing");
+  assert.equal(Math.abs(start.landingY), 0);
+  const mid = journeyHandoff(distance + viewport * 0.12, distance, viewport, true);
+  assert.equal(mid.pin, "landing");
+  assert.ok(mid.landingY < 0 && mid.landingY > -viewport * 0.12);
+  assert.equal(journeyHandoff(distance + viewport * 0.25, distance, viewport, true).pin, "after");
+  assert.equal(journeyHandoff(distance, distance, viewport, false).pin, "after");
+  assert.equal(journeyTravelDistance(distance, viewport, false), distance);
+});

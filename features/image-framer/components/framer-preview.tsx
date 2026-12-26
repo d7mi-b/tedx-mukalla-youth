@@ -6,6 +6,7 @@ import { ImagePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface FramerPreviewProps {
+  variant?: "default" | "landing";
   hasImage: boolean;
   isDraggingFile: boolean;
   isPanning: boolean;
@@ -17,6 +18,7 @@ interface FramerPreviewProps {
 }
 
 export function FramerPreview({
+  variant = "default",
   hasImage,
   isDraggingFile,
   isPanning,
@@ -31,6 +33,7 @@ export function FramerPreview({
       {...dropzoneProps}
       className={cn(
         "relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl border-2 border-dashed transition-colors",
+        variant === "landing" && "max-w-[min(100%,340px)] rounded-xl bg-white",
         isDraggingFile
           ? "border-primary bg-primary/10"
           : hasImage
