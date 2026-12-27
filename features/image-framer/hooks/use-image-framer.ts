@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { saveFramedImage } from "../lib/save-framed-image";
 import {
   CANVAS_SIZE,
   FRAME_SRC,
@@ -11,7 +12,7 @@ import {
   type ViewState,
 } from "../lib/canvas";
 
-export type ImageFramerError = "invalidFile" | "loadError" | "frameError" | "fileTooLarge" | null;
+export type ImageFramerError = "invalidFile" | "loadError" | "frameError" | "fileTooLarge" | "downloadError" | null;
 
 export type ImageFramerOptions = { canvasSize?: number; frameSrc?: string; clipPath?: string; maxFileBytes?: number; acceptedTypes?: string[]; onImageLoaded?: () => void; downloadWithoutClip?: boolean; downloadFrameSrc?: string };
 
@@ -23,6 +24,9 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
   const [isPanning, setIsPanning] = useState(false);
   const [view, setView] = useState<ViewState>(INITIAL_VIEW);
   const [error, setError] = useState<ImageFramerError>(null);
+  const [imageVersion, setImageVersion] = useState(0);
+  const [prepared, setPrepared] = useState<{ blob: Blob; view: ViewState; imageVersion: number } | null>(null);
+  const downloadReady = hasImage && prepared?.view === view && prepared.imageVersion === imageVersion;
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -76,7 +80,41 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
       canvasSize,
       clipPath
     );
-  }, [hasImage, frameReady, view, canvasSize, clipPath]);
+  }, [hasImage, frameReady, imageVersion, view, canvasSize, clipPath]);
+
+  // Encode before the download tap so Safari's native share keeps user activation.
+  useEffect(() => {
+    const image = baseImgRef.current;
+    const frame = exportFrameImgRef.current;
+    if (!hasImage || !frameReady || !image || !frame) return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvasSize;
+      canvas.height = canvasSize;
+      const release = () => { canvas.width = 0; canvas.height = 0; };
+      try {
+        renderFramedCanvas(canvas, image, frame, view, canvasSize, downloadWithoutClip ? undefined : clipPath);
+        canvas.toBlob((blob) => {
+          release();
+          if (!active) return;
+          if (!blob || !blob.size) {
+            setError("downloadError");
+            return;
+          }
+          setPrepared({ blob, view, imageVersion });
+          setError((previous) => previous === "downloadError" ? null : previous);
+        }, "image/png");
+      } catch {
+        release();
+        if (active) setError("downloadError");
+      }
+    }, 150);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [hasImage, frameReady, imageVersion, view, canvasSize, clipPath, downloadWithoutClip]);
 
   async function loadFile(file: File | undefined) {
     if (!file) return;
@@ -97,6 +135,7 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
       objectUrlRef.current = nextUrl;
       baseImgRef.current = img;
+      setImageVersion((version) => version + 1);
       setView(INITIAL_VIEW);
       setHasImage(true);
       onImageLoaded?.();
@@ -184,6 +223,7 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
 
   return {
     hasImage,
+    downloadReady,
     isDraggingFile,
     isPanning,
     zoom: view.zoom,
@@ -200,27 +240,14 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
       objectUrlRef.current = null;
       baseImgRef.current = null;
+      setPrepared(null);
       setHasImage(false);
       setView(INITIAL_VIEW);
       setError(null);
     },
     download: () => {
-      if (!hasImage || !baseImgRef.current || !exportFrameImgRef.current) return;
-      const exportCanvas = document.createElement("canvas");
-      exportCanvas.width = canvasSize;
-      exportCanvas.height = canvasSize;
-      renderFramedCanvas(
-        exportCanvas,
-        baseImgRef.current,
-        exportFrameImgRef.current,
-        view,
-        canvasSize,
-        downloadWithoutClip ? undefined : clipPath
-      );
-      const link = document.createElement("a");
-      link.download = downloadFilename;
-      link.href = exportCanvas.toDataURL("image/png");
-      link.click();
+      if (!downloadReady || !prepared) return;
+      void saveFramedImage(prepared.blob, downloadFilename).catch(() => setError("downloadError"));
     },
   };
 }

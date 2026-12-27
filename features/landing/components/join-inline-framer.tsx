@@ -45,7 +45,7 @@ export function JoinInlineFramer({ content }: { content: LandingContent }) {
           ) : (
             <>
               <TedxButton size="lg" className={`${styles.boat} ${styles.blueBoat}`} onClick={() => setEditing(true)}>{content.faces.editPhoto}</TedxButton>
-              <TedxButton size="lg" className={`${styles.boat} ${styles.blueBoat}`} onClick={framer.download}>{t("download")}</TedxButton>
+              <TedxButton size="lg" className={`${styles.boat} ${styles.blueBoat}`} onClick={framer.download} disabled={!framer.downloadReady}>{t("download")}</TedxButton>
             </>
           )}
         </div>
