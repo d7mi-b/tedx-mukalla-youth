@@ -1,0 +1,32 @@
+.backdrop { position:absolute; inset:0; overflow:clip; pointer-events:none; background:linear-gradient(#f9f5ec 35%,white 80%); }
+.world { position:absolute; inset:auto 0 0; height:17%; }
+.world img { display:block; width:100%; height:auto; }
+.waveLayer { position:absolute; inset-inline:0; bottom:0; overflow:hidden; }
+.waveMover { position:absolute; inset:0 auto 0 0; background-repeat:repeat-x; animation:tide linear infinite; will-change:transform; }
+.island,.city,.ferry,.sun { position:absolute; will-change:transform; }
+.island { right:-1%; bottom:46%; width:min(40vw,55svh); z-index:3; }
+.city { left:0; bottom:72%; width:min(44vw,66svh); z-index:3; }
+.ferry { left:0; bottom:69%; width:min(16vw,21svh); z-index:5; }
+.ferryCenter { transform:translateX(-50%); }
+.ferryFloat { transform-origin:50% 93%; animation:ferryFloat 3.6s ease-in-out infinite alternate; will-change:transform; }
+.sun { left:10%; top:14%; width:min(14vw,22svh); aspect-ratio:1; }
+.sunArt { position:absolute; inset:50% auto auto 50%; width:140%; height:auto; max-width:none; translate:-50% -50%; animation:sunSpin 75s linear infinite; }
+.birdsPair,.birds { position:absolute; width:min(12vw,160px); }
+.birdsPair { left:27%; top:13%; }
+.birds { right:13%; top:23%; }
+.birdArt { width:100%; height:auto; animation:drift 13s ease-in-out infinite alternate; }
+@keyframes tide { to { transform:translate3d(var(--wave-travel),0,0); } }
+@keyframes ferryFloat { from { transform:translate3d(0,-3px,0) rotate(-2deg); } to { transform:translate3d(0,4px,0) rotate(2deg); } }
+@keyframes sunSpin { to { transform:rotate(360deg); } }
+@keyframes drift { to { transform:translate3d(10px,-7px,0); } }
+:global([data-journey-pin="after"]) .waveMover,:global([data-journey-pin="after"]) .ferryFloat,:global([data-journey-pin="after"]) .sunArt,:global([data-journey-pin="after"]) .birdArt,
+:global(html[data-landing-motion-paused="true"]) .waveMover,:global(html[data-landing-motion-paused="true"]) .ferryFloat,:global(html[data-landing-motion-paused="true"]) .sunArt,:global(html[data-landing-motion-paused="true"]) .birdArt { animation-play-state:paused; }
+@media (orientation:portrait) {
+  .island { width:min(60vw,39svh); bottom:54%; right:-7%; }
+  .city { width:59vw; }
+  .ferry { width:min(29vw,21svh); }
+  .sun { width:13vw; left:11%; top:11%; }
+  .birdsPair { display:none; }
+  .birds { right:8%; top:13%; width:18vw; }
+}
+@media (prefers-reduced-motion:reduce) { .waveMover,.ferryFloat,.sunArt,.birdArt { animation:none; will-change:auto; } }

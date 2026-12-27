@@ -1,0 +1,31 @@
+.editor { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 3svh; flex: none; }
+.copy { width: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(6px, 1.1svh, 14px); }
+.title { color: #680a02; font-weight: 500; font-size: min(68px, 10vw, 7.6svh); line-height: 1.35; text-wrap: balance; }
+.description { max-width: min(89%, 650px); font-size: clamp(14px, 1.7svh, 18px); line-height: 1.85; margin: 1.8svh 0 2svh; text-wrap: balance; }
+.actions, .zoom, .textActions { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.actions .boat { width: min(42vw, 16svh, 166px); min-width: min(108px, 42vw); min-height: max(44px, min(6.3svh, 66px)); padding: 10% 8px 5px; padding-block: 15px 6px; font-size: clamp(13px, 1.65svh, 17px); font-weight: 500; white-space: nowrap; }
+.blueBoat { --tedx-button-color: #181f57; }
+.portrait { width: min(74vw, 37svh, 409px); aspect-ratio: 1; position: relative; flex: none; }
+.editor[data-phase="edit"] .portrait { width: min(66vw, 32svh, 370px); }
+.placeholder { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer; }
+.placeholder img { object-fit: contain; }
+.placeholder span { position: absolute; inset: 0; display: grid; place-items: center; color: #777a77; font-size: clamp(13px, 1.7svh, 18px); }
+.canvas, .editCanvas { width: 100%; height: 100%; display: block; }
+.canvas[hidden], .editCanvas[hidden] { display: none; }
+.editCanvas { touch-action: none; cursor: grab; }
+.textActions button, .zoom button { min-height: 36px; text-decoration: underline; font-size: 13px; }
+.zoom input { width: min(32vw, 180px); accent-color: #ed1535; }
+.zoom { font-size: 13px; }
+.error { color: #800; font-size: 14px; }
+@media (max-width: 800px) { .description { margin: 1svh 0 2svh; } .editor { gap: 2svh; } }
+@media (max-height: 680px) { .portrait { width: min(60vw, 35svh); } .description { margin: 0; } }
+@media (max-height: 550px) and (orientation: landscape) {
+  .editor { flex-direction: row; gap: 2vw; padding: 0 4vw; }
+  .copy { width: 58%; }
+  .portrait, .editor[data-phase="edit"] .portrait { width: min(33vw, 68svh); }
+  .title { font-size: 6svh; }
+  .description { font-size: 12px; margin: 0; }
+  .actions .boat { width: 18vw; }
+  .editor[data-phase="edit"] .copy > :first-child { display: none; }
+  .zoom input { width: 12vw; }
+}

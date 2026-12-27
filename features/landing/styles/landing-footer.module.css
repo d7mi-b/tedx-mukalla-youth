@@ -1,0 +1,38 @@
+.footer {
+  background-image: linear-gradient(190.8501deg, #000 -8.977%, #680000 37.955%, #ed1b2f 81.276%);
+  padding-block: 40px 28px;
+}
+.inner { display: flex; flex-direction: column; gap: 32px; }
+.grid { display: grid; gap: 24px; }
+.group { display: flex; flex-direction: column; align-items: start; gap: 16px; }
+.title { font-size: clamp(18px,1.25vw,24px); line-height: 1.2; font-weight: 500; }
+.links { display: grid; width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 12px; column-gap: 16px; font-size: clamp(16px,1.111111vw,22px); font-weight: 500; line-height: 1.2; }
+.socialDescription { font-size: clamp(12px,.833333vw,16px); font-weight: 500; line-height: 1.2; }
+.brandDescription { font-size: clamp(16px,1.111111vw,22px); font-weight: 500; line-height: 1.5; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: clamp(11px,.763889vw,15px); line-height: 1.2; font-weight: 500; }
+.license { font-size: clamp(9.5px,.659722vw,13px); }
+.icon { display: inline-flex; flex: 0 0 auto; width: clamp(38px,2.638889vw,50px); height: clamp(38px,2.638889vw,50px); align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #ffffff26; background: #ffffff0d; }
+.icon:hover:not([aria-disabled="true"]) { background: #ffffff20; }
+.icon svg {
+  width: clamp(20px, 1.388889vw, 26px);
+  height: clamp(20px, 1.388889vw, 26px);
+  object-fit: contain;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand { grid-column: 1 / -1; }
+  .navigation { grid-column: 2; grid-row: 2; }
+  .social { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 767px) {
+  .legal { flex-direction: column; align-items: stretch; }
+}
+@media (min-width: 1024px) {
+  .footer { min-height: 19.722222vw; display: flex; align-items: center; padding-block: 3.333333vw 2.222222vw; }
+  .inner { gap: 3.333333vw; }
+  .grid { grid-template-columns: repeat(12,minmax(0,1fr)); gap: 3.333333vw; }
+  .brand { grid-column: 8 / span 5; grid-row: 1; }
+  .navigation { grid-column: 5 / span 3; grid-row: 1; }
+  .social { grid-column: 1 / span 4; grid-row: 1; }
+  .group { gap: clamp(16px,1.111111vw,22px); }
+}

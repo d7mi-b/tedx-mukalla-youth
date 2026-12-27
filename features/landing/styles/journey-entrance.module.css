@@ -1,0 +1,89 @@
+.logoSlot {
+  position: relative;
+  flex: none;
+  aspect-ratio: 285 / 156;
+}
+
+.logoMotion {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+}
+
+.solidLogo,
+.photoLogo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photoLogo { opacity: 0; pointer-events: none; object-fit: cover; object-position: center 48%; mask: url("/assets/landing/reference/intro-mask.svg") center/contain no-repeat; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .introTrack[data-journey-intro="pending"] .logoMotion { opacity: 0; }
+
+  .introTrack[data-journey-intro="pending"] :global([data-journey-enter-part]),
+  .introTrack[data-journey-intro="pending"] :global([data-journey-layer="sun"]),
+  .introTrack[data-journey-intro="pending"] :global([data-journey-layer="island"]),
+  .introTrack[data-journey-intro="pending"] :global([data-journey-layer="ferry"]) { opacity: 0; }
+
+  .introTrack[data-journey-intro="playing"] .logoMotion {
+    animation: logoSettle 1.13s .53s cubic-bezier(0.2, 0.72, 0.20, 1) both;
+    will-change: transform;
+  }
+
+  .introTrack[data-journey-intro="playing"] .photoLogo { animation: fadeOut 0.82s .77s ease-in-out both; }
+  .introTrack[data-journey-intro="playing"] .solidLogo { animation: fadeIn 0.82s .77s ease-in-out both; }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-enter-part="header"]) {
+    animation: revealFromTop 0.65s 1.51s ease-out both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-enter-part="copy"]) {
+    animation: revealFromBottom 0.65s 1.51s ease-out both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-enter-part="actions"]) {
+    animation: revealFromBottom 0.62s 1.58s ease-out both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-enter-part="waves"]) {
+    animation: riseWaves .99s .94s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-enter-part="birds"]) {
+    animation: revealFromBottom 0.7s 2.04s ease-out both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-layer="island"]) {
+    animation: arriveFromRight 1.17s 1.44s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-layer="ferry"]) {
+    animation: sailIn 1.28s 1.46s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-layer="sun"]) {
+    animation: riseSun 1.29s 1.43s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .introTrack[data-journey-intro="playing"] :global([data-journey-enter-part="hint"]) {
+    animation: fadeIn 0.65s 1.85s ease-out both;
+  }
+
+  @keyframes logoSettle {
+    from { transform: translate3d(0, var(--journey-intro-y, 0px), 0) scale(var(--journey-intro-scale, 1)); }
+    to { transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes revealFromBottom { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes revealFromTop { from { opacity: 0; translate: 0 -16px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes riseWaves { from { opacity: 0; translate: 0 190px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes arriveFromRight { from { opacity: 0; translate: 480px 105px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes sailIn { from { opacity: 0; translate: 440px 160px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes riseSun { from { opacity: 0; translate: 0 1100px; } to { opacity: 1; translate: 0 0; } }
+}

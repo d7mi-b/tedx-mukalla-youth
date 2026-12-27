@@ -1,0 +1,16 @@
+.controls { position:absolute; inset:0; z-index:10; pointer-events:none; color:white; font-size:14px; font-weight: 500; }
+.route, .skip { position:absolute; bottom:1%; height:46px; display:flex; align-items:center; gap:10px; white-space:nowrap; text-shadow:0 1px 3px #17215b; }
+.route { left:50%; transform:translateX(-50%); }
+.rail { position:relative; height:3px; width:21vw; background:#ffffff70; }
+.fill { position:absolute; top:0; right:0; height:100%; background:#fff; }
+.boat { position:absolute; width:17px; height:10px; top:-4px; transform:translateX(-50%); background:#ffad40; clip-path:polygon(0 40%,100% 0,80% 100%,25% 100%); }
+.skip { right:5%; pointer-events:auto; }
+.skip:focus-visible { outline:2px solid white; outline-offset:4px; }
+@media(max-width:800px) {
+  .controls { font-size:11px; }
+  .route, .skip { height:36px; gap:6px; }
+  .route { left:44%; }
+  .rail { width:22vw; }
+  .skip { right:3%; }
+}
+@media(max-width:360px) { .rail { width:18vw; } }

@@ -1,0 +1,70 @@
+.button {
+  --tedx-button-fallback: #ed1b2f;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: min(127px, 100%);
+  max-width: 100%;
+  min-height: 52px;
+  padding: 20px 32px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--tedx-button-text-color, white);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 2px #ac646440);
+}
+
+.button > svg { flex-shrink: 0; }
+
+.button::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background-color: var(--tedx-button-color, var(--tedx-button-fallback));
+  mask: url("/assets/tedx-button.svg") center / 100% 100% no-repeat;
+}
+
+.button[data-size="sm"] {
+  min-width: min(108px, 100%);
+  min-height: 45px;
+  padding: 17px 28px 8px;
+  font-size: 14px;
+}
+
+.button[data-size="lg"] {
+  min-width: min(142px, 100%);
+  min-height: 57px;
+  font-size: 24px;
+}
+
+.button:hover:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(1.06) drop-shadow(0 4px 2px #ac646440);
+}
+
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 480px) {
+  .button { padding-inline: clamp(20px, 6.5vw, 32px); }
+  .button[data-size="sm"] { padding-inline: clamp(18px, 5.5vw, 28px); }
+}

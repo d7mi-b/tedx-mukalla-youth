@@ -1,0 +1,56 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(205deg, #430402 3%, #810a08 47%, #ed1b2f 92%);
+  color: #fffaf0;
+  padding: 10vw 0 6vw;
+  scroll-margin-top: var(--landing-header-height, 80px);
+}
+.section::before, .section::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 22px;
+  top: -1px;
+  color: #162959;
+  background: linear-gradient(150deg,currentColor 49%,transparent 50%) 0 0/72px 22px repeat-x, linear-gradient(210deg,currentColor 49%,transparent 50%) 0 0/72px 22px repeat-x;
+  pointer-events: none;
+}
+.section::after { top: auto; bottom: -1px; color: white; transform: rotate(180deg); }
+.spread { margin-inline: auto; width: min(84%, 1420px); display: grid; grid-template-columns: 48% 52%; align-items: center; }
+.article { min-width: 0; text-align: right; }
+.article h2 { font-size: min(4vw, 64px); line-height: 1.55; margin: 16px 0; font-weight: 500; }
+.article p { font-size: clamp(15px, 1.26vw, 22px); line-height: 2; margin: 0 0 1.4em; }
+.accordion { width: 100%; }
+.faq { border-top: 1px solid #ffffff70; }
+.faq summary { list-style: none; cursor: pointer; font-size: clamp(18px, 1.5vw, 28px); font-weight: 500; padding: .85em 0; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "＋"; float: left; }
+.faq[open] summary::after { content: "−"; }
+.faq p { font-size: clamp(15px, 1.23vw, 21px); margin: 0 0 1.4em; }
+.joinLink { display: inline-block; margin-top: 18px; color: #ffcc87; font-weight: 500; }
+.joinLink:hover { text-decoration: underline; }
+.album { width: 66%; margin: auto; position: relative; }
+.shots { position: relative; aspect-ratio: 1; isolation: isolate; }
+.shots::before, .galleryPhoto { width: 100%; height: 100%; clip-path: polygon(0% 0%,4.54545% 2.7%,9.09091% 0%,13.6364% 2.7%,18.1818% 0%,22.7273% 2.7%,27.2727% 0%,31.8182% 2.7%,36.3636% 0%,40.9091% 2.7%,45.4545% 0%,50% 2.7%,54.5455% 0%,59.0909% 2.7%,63.6364% 0%,68.1818% 2.7%,72.7273% 0%,77.2727% 2.7%,81.8182% 0%,86.3636% 2.7%,90.9091% 0%,95.4545% 2.7%,100% 0%,97.3% 4.54545%,100% 9.09091%,97.3% 13.6364%,100% 18.1818%,97.3% 22.7273%,100% 27.2727%,97.3% 31.8182%,100% 36.3636%,97.3% 40.9091%,100% 45.4545%,97.3% 50%,100% 54.5455%,97.3% 59.0909%,100% 63.6364%,97.3% 68.1818%,100% 72.7273%,97.3% 77.2727%,100% 81.8182%,97.3% 86.3636%,100% 90.9091%,97.3% 95.4545%,100% 100%,95.4545% 97.3%,90.9091% 100%,86.3636% 97.3%,81.8182% 100%,77.2727% 97.3%,72.7273% 100%,68.1818% 97.3%,63.6364% 100%,59.0909% 97.3%,54.5455% 100%,50% 97.3%,45.4545% 100%,40.9091% 97.3%,36.3636% 100%,31.8182% 97.3%,27.2727% 100%,22.7273% 97.3%,18.1818% 100%,13.6364% 97.3%,9.09091% 100%,4.54545% 97.3%,0% 100%,2.7% 95.4545%,0% 90.9091%,2.7% 86.3636%,0% 81.8182%,2.7% 77.2727%,0% 72.7273%,2.7% 68.1818%,0% 63.6364%,2.7% 59.0909%,0% 54.5455%,2.7% 50%,0% 45.4545%,2.7% 40.9091%,0% 36.3636%,2.7% 31.8182%,0% 27.2727%,2.7% 22.7273%,0% 18.1818%,2.7% 13.6364%,0% 9.09091%,2.7% 4.54545%); }
+.shots::before { content: ""; background: #45050966; position: absolute; inset: 0; transform: rotate(-12deg); z-index: -1; }
+.galleryPhoto { object-fit: cover; animation: fadeIn .55s both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.galleryBoat { position: absolute; width: 111%; height: auto; max-width: none; bottom: -18%; left: 2%; transform: rotate(-7deg); animation: rock 4s ease-in-out infinite alternate; }
+@keyframes rock { to { transform: translateY(-7px) rotate(-4deg); } }
+.controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 27%; font-size: 16px; font-weight: 500; }
+.controls button { display: grid; place-items: center; border-radius: 50%; border: 1px solid; width: 45px; height: 45px; color: inherit; }
+.controls button:hover { color: #761113; background: white; }
+.controls button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.pattern { margin: 6vw auto 3vw; width: min(84%, 1420px); }
+:global(html[data-landing-motion-paused="true"]) .galleryBoat { animation-play-state: paused; }
+@media(max-width: 1000px) { .album { width: 75%; } }
+@media(max-width: 800px) {
+  .section { padding: 80px 0 48px; }
+  .spread { display: flex; flex-direction: column; gap: 48px; width: 86%; }
+  .article { width: 100%; }
+  .article h2 { font-size: clamp(28px, 7vw, 44px); }
+  .album { width: min(82%, 370px); }
+  .pattern { margin: 45px auto 12px; width: 86%; }
+}
+@media(prefers-reduced-motion: reduce) { .galleryBoat, .galleryPhoto { animation: none; } }
