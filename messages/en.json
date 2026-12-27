@@ -42,6 +42,7 @@
     "reset": "Reset",
     "download": "Download image",
     "invalidFile": "Please select a valid image file (PNG, JPG, or WebP).",
+    "fileTooLarge": "Choose a photo smaller than 30 MB.",
     "loadError": "Could not load the image. Please try another file.",
     "frameError": "Could not load the frame overlay.",
     "canvasLabel": "Framed profile picture preview",
@@ -60,11 +61,17 @@
     "island": "Island",
     "location": "Mukalla, Hadramout",
     "discoverEvent": "Explore the event",
+    "galleryHarbor": "Harbor boats",
+    "galleryCoast": "Hadramout coast",
+    "galleryPrevious": "Previous photo",
+    "galleryNext": "Next photo",
     "galleryCaption": "Mukalla Bay",
     "memory": "From Mukalla's memory",
     "aboutTitle": "Welcome to Mukalla",
     "aboutDescription": "On this coast, the ferry carries fishermen to their boats. Today TEDxMukalla Youth carries the voices of Mukalla's youth to those waiting to hear their stories.",
     "faqTitle": "What is TEDx?",
+    "whyTitle": "Why did we choose Abbara?",
+    "whyDescription": "An expression carries an idea from one person to another, just as a ferry carries people of the sea from shore to shore. Every story told by a young person from Mukalla is an opportunity to spark change.",
     "faqDescription": "Local, independently organized gatherings licensed by TED to spread ideas worth sharing. In Mukalla, the event brings young people together to share experiences with their city.",
     "joinTitle": "Now, it's your turn to cross!",
     "joinDescription": "Everyone has a story, and every crossing has a beginning. Make your photo part of the Abbara journey and share the excitement with your friends.",
@@ -80,6 +87,23 @@
     "home": "Home",
     "followTitle": "Stay connected",
     "followDescription": "Follow us for event news, speakers, and journey details.",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "faces": {
+      "headline": "Every face has a story.",
+      "subline": "And every story has an idea worth crossing.",
+      "inviteTitle": "Now it's your turn to cross!",
+      "inviteDescription": "Make your photo part of Abbara’s story, add our frame, and share your excitement with your friends.",
+      "privacy": "Your photo stays on your device.",
+      "skip": "Skip to upload your photo",
+      "cue": "Scroll down",
+      "replay": "Replay the scene",
+      "placeholder": "Your photo here",
+      "adjustHint": "Drag your photo into position, then adjust the zoom.",
+      "editPhoto": "Edit photo",
+      "confirmPhoto": "Confirm photo",
+      "removePhoto": "Remove"
+    },
     "stages": {
       "shore": {
         "first": "Every idea starts",
@@ -104,7 +128,9 @@
         "first": "Ideas worth",
         "emphasis": "crossing"
       }
-    }
+    },
+    "pauseMotion": "Pause motion",
+    "resumeMotion": "Resume motion"
   },
   "agenda": {
     "title": "Agenda",

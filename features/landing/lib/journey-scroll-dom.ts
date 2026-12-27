@@ -23,6 +23,7 @@ type JourneyLayers = {
   scene: HTMLElement;
   island: HTMLElement | null;
   city: HTMLElement | null;
+  sun: HTMLElement | null;
   ferry: HTMLElement | null;
   narrative: HTMLElement | null;
   progress: HTMLElement | null;
@@ -37,6 +38,7 @@ export function collectJourneyLayers(scene: HTMLElement): JourneyLayers {
     scene,
     island: findLayer(scene, "island"),
     city: findLayer(scene, "city"),
+    sun: findLayer(scene, "sun"),
     ferry: findLayer(scene, "ferry"),
     narrative: findLayer(scene, "narrative"),
     progress: findLayer(scene, "progress"),
@@ -51,8 +53,10 @@ function setMotionProperty(element: HTMLElement | null, name: string, value: str
 
 export function applyJourneyMotion(layers: JourneyLayers, motion: JourneyMotion, progress: number) {
   const story = storyPresentation(motion.position, motion.stage);
-  setMotionProperty(layers.island, "--journey-island-x", motion.islandOffset + "px");
-  setMotionProperty(layers.city, "--journey-city-x", motion.cityOffset + "px");
+  setMotionProperty(layers.island, "--journey-island-x", motion.islandOffset + "%");
+  setMotionProperty(layers.city, "--journey-city-x", motion.cityOffset + "%");
+  setMotionProperty(layers.sun, "--journey-sun-x", motion.sunOffsetX + "px");
+  setMotionProperty(layers.sun, "--journey-sun-y", motion.sunOffsetY + "px");
   setMotionProperty(layers.ferry, "--journey-ferry-x", motion.ferryOffset + "px");
   setMotionProperty(layers.ferry, "--journey-ferry-y", motion.ferryLift + "px");
   setMotionProperty(layers.narrative, "--journey-story-opacity", String(story.opacity));
@@ -61,8 +65,9 @@ export function applyJourneyMotion(layers: JourneyLayers, motion: JourneyMotion,
   if (!layers.progress?.isConnected && motion.stage > 0) {
     layers.progress = findLayer(layers.scene, "progress");
   }
-  setMotionProperty(layers.progress, "--journey-progress", String(progress));
-  setMotionProperty(layers.progress, "--journey-progress-left", (1 - progress) * 100 + "%");
+  const travelled = clamp((progress - 0.15) / 0.81);
+  setMotionProperty(layers.progress, "--journey-progress-width", travelled * 100 + "%");
+  setMotionProperty(layers.progress, "--journey-progress-left", (1 - travelled) * 100 + "%");
 }
 
 export function journeyStageScrollTarget(geometry: JourneyGeometry, index: number) {

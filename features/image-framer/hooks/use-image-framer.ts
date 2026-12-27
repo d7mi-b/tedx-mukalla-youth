@@ -11,9 +11,12 @@ import {
   type ViewState,
 } from "../lib/canvas";
 
-export type ImageFramerError = "invalidFile" | "loadError" | "frameError" | null;
+export type ImageFramerError = "invalidFile" | "loadError" | "frameError" | "fileTooLarge" | null;
 
-export function useImageFramer(downloadFilename: string) {
+export type ImageFramerOptions = { canvasSize?: number; frameSrc?: string; clipPath?: string; maxFileBytes?: number; acceptedTypes?: string[] };
+
+export function useImageFramer(downloadFilename: string, options: ImageFramerOptions = {}) {
+  const { canvasSize = CANVAS_SIZE, frameSrc = FRAME_SRC, clipPath, maxFileBytes, acceptedTypes } = options;
   const [hasImage, setHasImage] = useState(false);
   const [frameReady, setFrameReady] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -36,7 +39,7 @@ export function useImageFramer(downloadFilename: string) {
   useEffect(() => {
     let active = true;
 
-    loadImage(FRAME_SRC)
+    loadImage(frameSrc)
       .then((frame) => {
         if (!active) return;
         frameImgRef.current = frame;
@@ -49,7 +52,7 @@ export function useImageFramer(downloadFilename: string) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [frameSrc]);
 
   useEffect(() => {
     return () => {
@@ -65,13 +68,19 @@ export function useImageFramer(downloadFilename: string) {
       canvasRef.current,
       baseImgRef.current,
       frameImgRef.current,
-      view
+      view,
+      canvasSize,
+      clipPath
     );
-  }, [hasImage, frameReady, view]);
+  }, [hasImage, frameReady, view, canvasSize, clipPath]);
 
   async function loadFile(file: File | undefined) {
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
+    if (maxFileBytes && file.size > maxFileBytes) {
+      setError("fileTooLarge");
+      return;
+    }
+    if (acceptedTypes ? !acceptedTypes.includes(file.type) : !file.type.startsWith("image/")) {
       setError("invalidFile");
       return;
     }
@@ -96,7 +105,7 @@ export function useImageFramer(downloadFilename: string) {
     setView((prev) => {
       const candidate = { ...prev, ...next };
       if (!baseImgRef.current) return candidate;
-      const { clampedX, clampedY } = getFittedImage(baseImgRef.current, candidate);
+      const { clampedX, clampedY } = getFittedImage(baseImgRef.current, candidate, canvasSize);
       return { zoom: candidate.zoom, x: clampedX, y: clampedY };
     });
   }
@@ -112,7 +121,7 @@ export function useImageFramer(downloadFilename: string) {
   const inputProps = {
     ref: fileInputRef,
     type: "file" as const,
-    accept: "image/*",
+    accept: acceptedTypes?.join(",") ?? "image/*",
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
       void loadFile(e.target.files?.[0]);
       e.target.value = "";
@@ -138,8 +147,8 @@ export function useImageFramer(downloadFilename: string) {
 
   const canvasProps = {
     ref: canvasRef,
-    width: CANVAS_SIZE,
-    height: CANVAS_SIZE,
+    width: canvasSize,
+    height: canvasSize,
     onPointerDown: (e: React.PointerEvent<HTMLCanvasElement>) => {
       if (!hasImage) return;
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -160,8 +169,8 @@ export function useImageFramer(downloadFilename: string) {
       if (!rect.width || !rect.height) return;
 
       updateView({
-        x: start.x + ((e.clientX - start.clientX) * CANVAS_SIZE) / rect.width,
-        y: start.y + ((e.clientY - start.clientY) * CANVAS_SIZE) / rect.height,
+        x: start.x + ((e.clientX - start.clientX) * canvasSize) / rect.width,
+        y: start.y + ((e.clientY - start.clientY) * canvasSize) / rect.height,
       });
     },
     onPointerUp: handlePointerEnd,
@@ -181,6 +190,15 @@ export function useImageFramer(downloadFilename: string) {
     openPicker: () => fileInputRef.current?.click(),
     setZoom: (zoom: number) => updateView({ zoom }),
     reset: () => setView(INITIAL_VIEW),
+    nudge: (x: number, y: number) => updateView({ x: view.x + x, y: view.y + y }),
+    clearImage: () => {
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+      baseImgRef.current = null;
+      setHasImage(false);
+      setView(INITIAL_VIEW);
+      setError(null);
+    },
     download: () => {
       if (!canvasRef.current || !hasImage) return;
       const link = document.createElement("a");

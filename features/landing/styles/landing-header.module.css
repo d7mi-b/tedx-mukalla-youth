@@ -1,0 +1,65 @@
+.header {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  padding-block: 8px;
+  color: #17215b;
+}
+
+.brand { justify-self: start; min-width: 0; }
+.brandMark { justify-self: end; display: flex; align-items: center; }
+.desktopNavigation { display: none; }
+.mobileNavigation { justify-self: end; }
+.menuTrigger {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #17215b;
+  background: transparent;
+}
+.menuTrigger:hover, .menuTrigger[aria-expanded="true"] { background: #eee6d7; }
+.menuTrigger:focus-visible, .menuPanel a:focus-visible { outline: 2px solid #680a02; outline-offset: 3px; }
+.menuPanel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  right: 0;
+  width: min(100%, 292px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background: #faf6ec;
+  border: 1px solid #e9dfce;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px #3218071a;
+  font-size: 16px;
+  font-weight: 500;
+}
+.menuPanel[hidden] { display: none; }
+.menuPanel a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 7px; }
+.menuPanel a:hover { background: #eee6d7; color: #680a02; }
+
+@media (min-width: 768px) {
+  .header {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+    padding: 24px clamp(16px, 1.666667vw, 32px);
+  }
+  .mobileNavigation { display: none; }
+  .desktopNavigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}

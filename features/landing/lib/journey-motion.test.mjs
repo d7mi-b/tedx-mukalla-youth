@@ -28,7 +28,7 @@ test("island leaves and city arrives monotonically across viewport sizes", () =>
       assert.ok(frames[index].islandOffset>=frames[index-1].islandOffset);
       assert.ok(frames[index].cityOffset>=frames[index-1].cityOffset);
     }
-    assert.equal(frames[0].islandOffset, frames[0].edgeOffset);
+    assert.equal(frames[0].islandOffset, 0);
   }
 });
 
@@ -54,4 +54,31 @@ test("desktop arrives before release and eases naturally into the following sect
   assert.equal(journeyHandoff(distance + viewport * 0.25, distance, viewport, true).pin, "after");
   assert.equal(journeyHandoff(distance, distance, viewport, false).pin, "after");
   assert.equal(journeyTravelDistance(distance, viewport, false), distance);
+});
+
+
+test("sun follows scroll smoothly in both directions without changing the scene geometry", () => {
+  for (const [width, height] of [[320,568],[390,759],[768,1024],[1440,1024],[1920,1000]]) {
+    const start = journeyMotion(0, width, height);
+    const middle = journeyMotion(0.5, width, height);
+    const end = journeyMotion(1, width, height);
+    assert.equal(Math.abs(start.sunOffsetX), 0);
+    assert.equal(start.sunOffsetY, 0);
+    assert.ok(Math.abs(end.sunOffsetX + width * 0.04) < 1e-6);
+    assert.ok(Math.abs(end.sunOffsetY - height * 0.08) < 1e-6);
+    assert.equal(middle.sunOffsetX, end.sunOffsetX / 2);
+    assert.equal(middle.sunOffsetY, end.sunOffsetY / 2);
+    assert.equal(start.scale, end.scale);
+  }
+});
+
+
+test("reference ferry and sun remain within the viewport on compact screens", () => {
+  for (const [width, height] of [[320,486],[390,760],[1440,1024]]) {
+    for (let i=0;i<=100;i++) {
+      const m=journeyMotion(i/100,width,height);
+      assert.ok(m.ferryOffset > width*.2 && m.ferryOffset < width*.8);
+      assert.ok(m.sunOffsetX >= -width*.04);
+    }
+  }
 });

@@ -24,13 +24,13 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-export function getFittedImage(img: HTMLImageElement, view: ViewState) {
+export function getFittedImage(img: HTMLImageElement, view: ViewState, canvasSize = CANVAS_SIZE) {
   const scale =
-    Math.max(CANVAS_SIZE / img.width, CANVAS_SIZE / img.height) * view.zoom;
+    Math.max(canvasSize / img.width, canvasSize / img.height) * view.zoom;
   const width = img.width * scale;
   const height = img.height * scale;
-  const maxX = Math.max(0, (width - CANVAS_SIZE) / 2);
-  const maxY = Math.max(0, (height - CANVAS_SIZE) / 2);
+  const maxX = Math.max(0, (width - canvasSize) / 2);
+  const maxY = Math.max(0, (height - canvasSize) / 2);
   const clampedX = clamp(view.x, maxX);
   const clampedY = clamp(view.y, maxY);
 
@@ -39,8 +39,8 @@ export function getFittedImage(img: HTMLImageElement, view: ViewState) {
     height,
     clampedX,
     clampedY,
-    x: (CANVAS_SIZE - width) / 2 + clampedX,
-    y: (CANVAS_SIZE - height) / 2 + clampedY,
+    x: (canvasSize - width) / 2 + clampedX,
+    y: (canvasSize - height) / 2 + clampedY,
   };
 }
 
@@ -48,19 +48,24 @@ export function renderFramedCanvas(
   canvas: HTMLCanvasElement,
   baseImg: HTMLImageElement | null,
   frameImg: HTMLImageElement | null,
-  view: ViewState
+  view: ViewState,
+  canvasSize = CANVAS_SIZE,
+  clipPath?: string
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+  ctx.clearRect(0, 0, canvasSize, canvasSize);
 
   if (baseImg) {
-    const { x, y, width, height } = getFittedImage(baseImg, view);
+    const { x, y, width, height } = getFittedImage(baseImg, view, canvasSize);
+    ctx.save();
+    if (clipPath) ctx.clip(new Path2D(clipPath));
     ctx.drawImage(baseImg, x, y, width, height);
+    ctx.restore();
   }
 
   if (frameImg) {
-    ctx.drawImage(frameImg, 0, 0, CANVAS_SIZE, CANVAS_SIZE);
+    ctx.drawImage(frameImg, 0, 0, canvasSize, canvasSize);
   }
 }

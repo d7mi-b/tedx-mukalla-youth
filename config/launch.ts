@@ -1,4 +1,4 @@
-export const LAUNCH_AT = "2026-12-27T18:39:00+03:00";
+export const LAUNCH_AT = "2026-12-27T18:00:00+03:00";
 const LAUNCH_TIMESTAMP = Date.parse(LAUNCH_AT);
 
 export function getLaunchRedirect(pathname: string, now = Date.now()): string | null {

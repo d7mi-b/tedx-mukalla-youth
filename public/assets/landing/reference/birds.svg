@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="birds" viewBox="0 0 250 126" fill="#17215b"><defs><path id="gull" d="M0 0 Q18 0 28 10 Q40 0 60 5 Q38 7 28 20 Q18 8 0 0"/></defs>
+<use href="#gull" transform="translate(20 38) rotate(-12) scale(.64)"/><use href="#gull" transform="translate(93 7) rotate(6) scale(.86)"/><use href="#gull" transform="translate(83 66) rotate(-9)"/><use href="#gull" transform="translate(190 41) scale(.55)"/><use href="#gull" transform="translate(164 98) rotate(9) scale(.38)"/></svg>

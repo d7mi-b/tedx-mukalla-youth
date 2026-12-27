@@ -1,7 +1,7 @@
 export const STAGE_COUNT = 6;
 export const LAST_STAGE = STAGE_COUNT - 1;
 export const ARTBOARD = { width: 1440, height: 1024 } as const;
-const FERRY_OFFSETS = [0, 120, 140, 200, 60, 360] as const;
+
 const FERRY_LIFTS = [0, 0, 0, 0, 10, 10] as const;
 const STORY_FRAME_POSITIONS = [
   { x: 457.5, y: 350 },
@@ -20,7 +20,8 @@ export function interpolate(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
 export function journeyMotion(progress: number, width: number, height: number) {
-  const position = clamp(progress) * LAST_STAGE;
+  const fraction = clamp(progress);
+  const position = fraction * LAST_STAGE;
   const fromStage = Math.min(LAST_STAGE - 1, Math.floor(position));
   const stageProgress = position - fromStage;
   const widthScale = width / ARTBOARD.width;
@@ -32,8 +33,17 @@ export function journeyMotion(progress: number, width: number, height: number) {
   );
   const visibleWidth = width / scale;
   const edgeOffset = (visibleWidth - ARTBOARD.width) / 2;
-  const crop = Math.max(0, -edgeOffset);
-  const horizontalScale = visibleWidth / ARTBOARD.width;
+
+
+  const skyOffset = -Math.max(0, height / scale - ARTBOARD.height);
+  const compactSun = isPortrait && width < 600;
+  const heroLogoWidth = Math.max(135, 285 * Math.min(1, Math.max(0.52, scale)));
+  const heroLogoLeft = (width - heroLogoWidth) / 2;
+  const compactSunWidth = Math.max(32, Math.min(width * 0.23, heroLogoLeft - 0.04 * width - 10));
+  const sunArtScale = compactSun ? Math.min(1, compactSunWidth / (282 * scale)) : 1;
+  const sunCenterX = (228.48 + 0.25 * edgeOffset) * scale;
+  const sunCenterY = height - 779.73 * scale + skyOffset * scale;
+  const compactSunCenterX = 4 + 0.04 * width + (282 * scale * sunArtScale) / 2;
   return {
     position,
     stage: Math.min(LAST_STAGE, Math.round(position)),
@@ -42,10 +52,15 @@ export function journeyMotion(progress: number, width: number, height: number) {
     edgeOffset,
     sceneHeight: height,
     sceneWidth: width,
-    skyOffset: -Math.max(0, height / scale - ARTBOARD.height),
-    islandOffset: clamp(position / 1.25) * (720 + crop) + edgeOffset,
-    cityOffset: -(1 - clamp((position - 3.65) / 1.35)) * (1000 + crop) - edgeOffset,
-    ferryOffset: interpolate(FERRY_OFFSETS[fromStage], FERRY_OFFSETS[fromStage + 1], stageProgress) * horizontalScale,
+    skyOffset,
+    sunArtScale,
+    sunInsetX: compactSun ? (compactSunCenterX - sunCenterX) / scale : Math.max(0, 4 / scale + 0.04 * visibleWidth - (87.48 + 0.25 * edgeOffset)),
+    sunInsetY: compactSun ? (height * 0.1 - sunCenterY) / scale : 0,
+    sunOffsetX: -0.04 * width * fraction,
+    sunOffsetY: 0.08 * height * fraction,
+    islandOffset: 115 * clamp((fraction - 0.10) / 0.30),
+    cityOffset: -121 * (1 - clamp((fraction - 0.73) / 0.23)),
+    ferryOffset: width * (isPortrait ? 0.33 + 0.39 * fraction : 0.52 + 0.02 * fraction),
     ferryLift: interpolate(FERRY_LIFTS[fromStage], FERRY_LIFTS[fromStage + 1], stageProgress) - (height < 800 ? 16 : 0),
   };
 }

@@ -1,43 +1,14 @@
+import type { CSSProperties } from "react";
+import styles from "../styles/journey-motion.module.css";
 const waves = [
-  {
-    "src": "/assets/landing/12d65d86bec951e7.svg",
-    "bottom": 98.44,
-    "height": 87
-  },
-  {
-    "src": "/assets/landing/a3615a285de55629.svg",
-    "bottom": 76.44,
-    "height": 87
-  },
-  {
-    "src": "/assets/landing/60c57188c6a2c409.svg",
-    "bottom": 49.44,
-    "height": 87
-  },
-  {
-    "src": "/assets/landing/b2ce194ef1c65906.svg",
-    "bottom": 22.44,
-    "height": 87
-  },
-  {
-    "src": "/assets/landing/c9f152a3a5838f1d.svg",
-    "bottom": -4.56,
-    "height": 87
-  },
-  {
-    "src": "/assets/landing/18c7dae04b21a266.svg",
-    "bottom": -30,
-    "height": 84.93
-  }
+  { width: 54, top: 0, duration: 12 }, { width: 66, top: 8, duration: 9 },
+  { width: 76, top: 19, duration: 7 }, { width: 89, top: 35, duration: 10 },
+  { width: 104, top: 52, duration: 8 }, { width: 128, top: 74, duration: 11 }
 ] as const;
-
-export function JourneyWaves({ layer, viewportWidth }: { layer: "back" | "front"; viewportWidth: number }) {
-  const items = layer === "back" ? waves.slice(0, 2) : waves.slice(2);
-  return (
-    <div aria-hidden="true" className="absolute inset-0">
-      {items.map((wave) => (
-        <div key={wave.src} className="absolute left-1/2 -translate-x-1/2" style={{ bottom: wave.bottom, width: Math.max(1525.79, viewportWidth + 16), height: wave.height, backgroundImage: `url("${wave.src}")`, backgroundPosition: "center", backgroundSize: `1525.79px ${wave.height}px`, backgroundRepeat: "repeat-x" }} />
-      ))}
+export function JourneyWaves() {
+  return <>{waves.map(({width, top, duration}, index) => (
+    <div key={index} className={styles.waveLayer} style={{ top: top + "%", zIndex: index * 2 }}>
+      <div data-journey-wave className={styles.waveMover} style={{ "--wave-travel": -width + "px", width: `calc(100% + ${width}px)`, backgroundImage: `url("/assets/landing/reference/wave-${index}.svg")`, backgroundSize: `${width}px 600px`, animationDuration: duration + "s", animationDirection: index % 2 ? "reverse" : "normal" } as CSSProperties} />
     </div>
-  );
+  ))}</>;
 }

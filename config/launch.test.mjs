@@ -4,8 +4,8 @@ import { getLaunchRedirect, LAUNCH_AT } from "./launch.ts";
 
 const release = Date.parse(LAUNCH_AT);
 
-test("launch timestamp is 27 December 2026 at 18:39 Yemen time", () => {
-  assert.equal(new Date(release).toISOString(), "2026-12-27T15:39:00.000Z");
+test("launch timestamp is 27 December 2026 at 18:00 Yemen time", () => {
+  assert.equal(new Date(release).toISOString(), "2026-12-27T15:00:00.000Z");
 });
 
 test("before the exact launch time only the homepage routes to coming soon", () => {

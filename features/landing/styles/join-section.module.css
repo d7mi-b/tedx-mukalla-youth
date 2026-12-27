@@ -1,20 +1,59 @@
-.copy { gap: 24px; }
-.spacer { width: 100%; height: 8px; flex-shrink: 0; }
-.note { font-size: clamp(16px, 1.388889vw, 28px); }
-
-@media (min-width: 1024px) {
-  .copy { gap: 1.666667vw; }
-  .spacer { height: 0.555556vw; }
-  .copy .badge[data-size="sm"] {
-    min-width: 7.5vw;
-    min-height: 3.125vw;
-    padding: 1.388889vw 2.222222vw 0.555556vw;
-    font-size: 0.972222vw;
-  }
-  .copy .action[data-size="lg"] {
-    min-width: 9.861111vw;
-    min-height: max(44px, 3.958333vw);
-    padding: 1.388889vw 2.222222vw 0.555556vw;
-    font-size: 1.666667vw;
-  }
+.section {
+  position: relative;
+  isolation: isolate;
+  height: 580svh;
+  background: white;
+  color: #191f56;
+  overflow-anchor: none;
+}
+.stage { position: sticky; top: 0; height: 100svh; min-height: 320px; width: 100%; overflow: clip; isolation: isolate; container-type: size; background: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .section[data-faces-pin="before"] .stage { position: absolute; inset: 0 0 auto; }
+  .section[data-faces-pin="active"] .stage { position: fixed; inset: 0 0 auto; z-index: 1; }
+  .section[data-faces-pin="after"] .stage { position: absolute; inset: auto 0 0; }
+}
+.words { position: absolute; width: min(57cqw, 70cqh, 760px); top: 51%; left: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 3.6cqh; text-align: center; pointer-events: none; }
+.wordLogo { width: 78%; }
+.wordLogoImage { width: 100%; height: auto; }
+.headline, .subline { margin: 0; font-weight: 500; text-wrap: balance; line-height: 1.35; }
+.headline { font-size: min(6.9cqw, 8cqh, 92px); color: #680a02; }
+.subline { font-size: min(3.6cqw, 4.3cqh, 48px); color: #191f56; }
+.cast { position: absolute; inset: 0; direction: ltr; pointer-events: none; }
+.face { position: absolute; top: 0; left: 0; width: 0; aspect-ratio: 1; opacity: 0; will-change: transform, opacity; }
+.faceImage { object-fit: contain; animation: bob 5s ease-in-out infinite alternate; will-change: transform; }
+@keyframes bob { from { transform: translate3d(0,-1.2%,0) rotate(-1deg); } to { transform: translate3d(0,1.2%,0) rotate(1deg); } }
+.section[data-faces-pin="before"] .faceImage,
+.section[data-faces-pin="after"] .faceImage,
+:global(html[data-landing-motion-paused="true"]) .faceImage { animation-play-state: paused; }
+.invitation { position: absolute; inset: 0; z-index: 2; opacity: 0; display: flex; align-items: center; justify-content: safe center; padding: var(--landing-header-height, 80px) 0 12px; overflow: auto; text-align: center; will-change: transform, opacity; }
+.invitation[inert] { pointer-events: none; }
+.cue { position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13px; pointer-events: none; }
+.cue svg { color: #92120b; animation: hintBob 1.4s ease-in-out infinite alternate; }
+@keyframes hintBob { to { transform: translateY(6px); } }
+:global(html[data-landing-motion-paused="true"]) .cue svg { animation-play-state: paused; }
+.skipLink { position: absolute; top: -160px; right: 12px; z-index: 3; padding: 8px 12px; }
+.skipLink:focus-visible { top: 14px; outline: 3px solid #c32; outline-offset: 3px; }
+@media (max-width: 800px) {
+  .words { width: 90cqw; gap: 6cqw; }
+  .wordLogo { width: 83%; }
+  .headline { font-size: min(11cqw, 7.8cqh); }
+  .subline { font-size: min(5.5cqw, 4.7cqh); }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .words { width: 58cqh; gap: 3cqh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section { height: auto; }
+  .stage { position: relative; height: auto; min-height: 0; container-type: normal; overflow: visible; display: flex; flex-direction: column; gap: 28px; padding: 64px 16px; }
+  .words, .cast, .invitation { position: relative; inset: auto; transform: none; width: auto; }
+  .words { gap: 16px; }
+  .wordLogo { width: min(400px, 72vw); }
+  .headline, .subline, .wordLogo { opacity: 1 !important; }
+  .headline { font-size: clamp(32px, 8vw, 88px); }
+  .subline { font-size: clamp(20px, 4vw, 44px); }
+  .cast { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .face { position: relative; width: min(26vw, 160px) !important; opacity: 1 !important; transform: none !important; }
+  .faceImage, .cue svg { animation: none; }
+  .invitation { padding: 0; opacity: 1 !important; transform: none !important; overflow: visible; }
+  .cue, .skipLink { display: none; }
 }
