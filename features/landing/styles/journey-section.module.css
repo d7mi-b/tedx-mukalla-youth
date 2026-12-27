@@ -61,7 +61,4 @@
   }
 }
 
-.motionControl { position:absolute; z-index:11; bottom:1%; left:5%; display:flex; flex-direction:row-reverse; direction:ltr; align-items:center; gap:10px; color:white; font-size:14px; font-weight: 500; height:46px; padding:0; text-shadow:0 1px 3px #181f57; }
-.motionControl:focus-visible { outline:2px solid white; outline-offset:3px; }
-@media(max-width:800px) { .motionControl { bottom:1%; left:3%; height:36px; width:38px; justify-content:center; } .motionControl span { display:none; } }
 @media(prefers-reduced-motion:reduce) { .motionControl { display:none; } }

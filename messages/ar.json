@@ -49,6 +49,8 @@
     "downloadFilename": "tedx-mukalla-framed.png"
   },
   "landing": {
+    "seoTitle": "عبّارة | TEDx Mukalla Youth – تيدكس شباب المكلا",
+    "seoDescription": "اكتشف حكاية عبّارة، فعالية تيدكس شباب المكلا (TEDx Mukalla Youth) في حضرموت. تعرّف على الأفكار الملهمة وتجارب الشباب، وشارك صورتك بإطار عبّارة.",
     "story": "حكاية عبّارة",
     "about": "عن الحدث",
     "join": "شارك معنا",
@@ -128,9 +130,7 @@
         "first": "عبارات تستحق",
         "emphasis": "أن تعبُر"
       }
-    },
-    "pauseMotion": "إيقاف الحركة",
-    "resumeMotion": "استئناف الحركة"
+    }
   },
   "agenda": {
     "title": "الأجندة",

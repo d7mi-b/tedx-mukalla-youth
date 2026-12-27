@@ -2,6 +2,8 @@ import type { ImageFramerOptions } from "@/features/image-framer/hooks/use-image
 
 export const referenceFrameOptions: ImageFramerOptions = {
   canvasSize: 2048,
+  downloadWithoutClip: true,
+  downloadFrameSrc: "/assets/image-frame.png",
   frameSrc: "/assets/landing/faces/frame.webp",
   maxFileBytes: 30 * 1024 * 1024,
   acceptedTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],

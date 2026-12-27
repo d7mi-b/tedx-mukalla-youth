@@ -19,8 +19,7 @@
 @keyframes ferryFloat { from { transform:translate3d(0,-3px,0) rotate(-2deg); } to { transform:translate3d(0,4px,0) rotate(2deg); } }
 @keyframes sunSpin { to { transform:rotate(360deg); } }
 @keyframes drift { to { transform:translate3d(10px,-7px,0); } }
-:global([data-journey-pin="after"]) .waveMover,:global([data-journey-pin="after"]) .ferryFloat,:global([data-journey-pin="after"]) .sunArt,:global([data-journey-pin="after"]) .birdArt,
-:global(html[data-landing-motion-paused="true"]) .waveMover,:global(html[data-landing-motion-paused="true"]) .ferryFloat,:global(html[data-landing-motion-paused="true"]) .sunArt,:global(html[data-landing-motion-paused="true"]) .birdArt { animation-play-state:paused; }
+:global([data-journey-pin="after"]) .waveMover,:global([data-journey-pin="after"]) .ferryFloat,:global([data-journey-pin="after"]) .sunArt,:global([data-journey-pin="after"]) .birdArt { animation-play-state:paused; }
 @media (orientation:portrait) {
   .island { width:min(60vw,39svh); bottom:54%; right:-7%; }
   .city { width:59vw; }

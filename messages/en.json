@@ -49,6 +49,8 @@
     "downloadFilename": "tedx-mukalla-framed.png"
   },
   "landing": {
+    "seoTitle": "Abbara | TEDx Mukalla Youth",
+    "seoDescription": "Explore Abbara, the TEDx Mukalla Youth event in Mukalla, Hadramout. Discover inspiring youth stories and share your photo with the Abbara frame.",
     "story": "The Abbara story",
     "about": "About the event",
     "join": "Join us",
@@ -128,9 +130,7 @@
         "first": "Ideas worth",
         "emphasis": "crossing"
       }
-    },
-    "pauseMotion": "Pause motion",
-    "resumeMotion": "Resume motion"
+    }
   },
   "agenda": {
     "title": "Agenda",

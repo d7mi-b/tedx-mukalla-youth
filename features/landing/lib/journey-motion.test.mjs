@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { journeyHandoff, journeyMotion, journeyTravelDistance, storyMessagePosition, storyPresentation } from "./journey-motion.ts";
 
-test("six scroll stages work in both directions and stay stable when paused", () => {
+test("six scroll stages work in both directions and stay stable at rest", () => {
   for (const [width, height] of [[1440,1024],[1920,1000],[1366,688],[390,759]]) {
     const forward = Array.from({ length: 6 }, (_, index) => journeyMotion(index / 5, width, height).stage);
     const backward = Array.from({ length: 6 }, (_, index) => journeyMotion(1 - index / 5, width, height).stage);
@@ -80,5 +80,12 @@ test("reference ferry and sun remain within the viewport on compact screens", ()
       assert.ok(m.ferryOffset > width*.2 && m.ferryOffset < width*.8);
       assert.ok(m.sunOffsetX >= -width*.04);
     }
+  }
+});
+test("ferry visibly travels from the island toward the city on all screen sizes", () => {
+  for (const [width,height] of [[1920,1080],[1440,1024],[768,1024],[390,844],[320,568]]) {
+    const samples = Array.from({ length: 101 }, (_, i) => journeyMotion(i/100,width,height).ferryOffset);
+    assert.ok(samples.every((position,index) => index===0 || position<=samples[index-1]+1e-6));
+    assert.ok(samples[0]-samples.at(-1)>=width*(width<height?0.17:0.28));
   }
 });

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { clamp } from "../lib/journey-motion";
-import { facesMotion, facesPin } from "../lib/faces-motion";
+import { facesMotion, facesPin, facesTimelineProgress } from "../lib/faces-motion";
 
 type Geometry = { top: number; distance: number; width: number; height: number };
 const RESPONSE_TIME = 128;
@@ -50,12 +50,12 @@ export function useJoinFacesScroll() {
       const pin = reduced.matches ? "static" : facesPin(offset, geometry.distance);
       if (section!.dataset.facesPin !== pin) section!.dataset.facesPin = pin;
       const target = reduced.matches ? 1 : clamp(offset / geometry.distance);
-      const quiet = reduced.matches || document.documentElement.dataset.landingMotionPaused === "true";
+      const quiet = reduced.matches;
       const elapsed = previousTime ? Math.min(64, now - previousTime) : 16;
       previousTime = now;
       if (current === undefined || quiet || pin !== "active" || Math.abs(target - current) < 0.0002) current = target;
       else current += (target - current) * (1 - Math.exp(-elapsed / RESPONSE_TIME));
-      const motion = facesMotion(current, geometry.width, geometry.height, quiet);
+      const motion = facesMotion(facesTimelineProgress(current), geometry.width, geometry.height, quiet);
 
       words.forEach((word, index) => setStyle(word, "opacity", String(motion.wordOpacities[index])));
       faces.forEach((face, index) => {
@@ -86,13 +86,10 @@ export function useJoinFacesScroll() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", remeasure, { passive: true });
     reduced.addEventListener("change", remeasure);
-    const preference = new MutationObserver(schedule);
-    preference.observe(document.documentElement, { attributes: true, attributeFilter: ["data-landing-motion-paused"] });
     schedule();
 
     return () => {
       observer.disconnect();
-      preference.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", remeasure);

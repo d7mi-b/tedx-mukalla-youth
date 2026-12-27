@@ -18,7 +18,7 @@ export function JourneyEntranceLogo({ label, width }: JourneyEntranceLogoProps) 
         />
         <Image
           data-intro-photo
-          src="/assets/landing/reference/intro-town.webp"
+          src="/assets/landing/reference/intro-town.svg"
           alt=""
           width={1160}
           height={624}

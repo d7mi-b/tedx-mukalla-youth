@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { facesMotion, facesPin } from "./faces-motion.ts";
+import { facesMotion, facesPin, facesTimelineProgress } from "./faces-motion.ts";
 
 test("four portraits enter smoothly, the fourth ends top-left, and all recede for upload", () => {
   for (const [width, height] of [[320,568],[390,844],[768,1024],[1440,1104],[1920,1080]]) {
@@ -35,7 +35,8 @@ test("all four faces hold together through a substantial scroll interval", () =>
   for (const [width,height] of [[320,568],[390,844],[768,1024],[1440,1104],[1920,1080]]) {
     const settled = facesMotion(0.56,width,height).faces;
     for (const p of [0.56,0.6,0.65,0.7,0.75,0.8,0.82]) {
-      const { faces, invitationOpacity } = facesMotion(p,width,height);
+      const { faces, invitationOpacity, wordOpacities } = facesMotion(p,width,height);
+      assert.ok(wordOpacities.every(opacity=>opacity===0));
       assert.ok(faces.every(face => face.opacity === 1));
       assert.equal(invitationOpacity, 0);
       assert.deepEqual(faces, settled);
@@ -45,6 +46,40 @@ test("all four faces hold together through a substantial scroll interval", () =>
       assert.ok(cx(owner)<cx(primary) && cy(owner)<cy(primary));
       const distance=Math.hypot(cx(owner)-cx(primary),cy(owner)-cy(primary));
       assert.ok(distance < (primary.diameter+owner.diameter)*0.65);
+    }
+  }
+});
+test("portrait entrances retain their scroll distance and the interval after grouping is shorter", () => {
+  const oldDistance = 4.1;
+  const newDistance = 3.1;
+  const groupProgress = 0.74;
+  assert.ok(Math.abs(oldDistance * 0.56 - newDistance * groupProgress) < 0.01);
+  assert.ok(newDistance * (1 - groupProgress) < oldDistance * 0.44 * 0.5);
+  assert.equal(facesTimelineProgress(0), 0);
+  assert.equal(facesTimelineProgress(groupProgress), 0.56);
+  assert.equal(facesTimelineProgress(1), 1);
+  assert.ok(facesMotion(facesTimelineProgress(groupProgress), 390, 844).faces.every(face => face.opacity === 1));
+  assert.ok(facesMotion(facesTimelineProgress(0.98), 390, 844).invitationReady);
+});
+test("portrait positions maintain separation across phones, tablets, desktops, and wide screens", () => {
+  for (const [width, height] of [[320,568],[390,844],[666,845],[768,1024],[820,1180],[1024,768],[1280,720],[1440,1024],[1920,1080],[2560,1080],[3840,2160]]) {
+    const { faces } = facesMotion(0.7, width, height);
+    const center = face => [face.x + face.diameter / 2, face.y + face.diameter / 2];
+    const [primary, left, right, owner] = faces.map(center);
+    const diameter = faces[1].diameter;
+    assert.ok(right[0] - left[0] >= diameter * 1.08);
+    assert.ok(Math.abs(left[1] - right[1]) < 1);
+    assert.ok(owner[0] < primary[0] && owner[1] < primary[1] && primary[1] < left[1]);
+    for (const face of faces) {
+      assert.ok(face.x >= 0 && face.y >= 0);
+      assert.ok(face.x + face.diameter <= width && face.y + face.diameter <= height);
+    }
+    for (let i = 0; i < faces.length; i++) for (let j = i + 1; j < faces.length; j++) {
+      const a = center(faces[i]), b = center(faces[j]);
+      const requiredGap = Math.min(faces[i].diameter, faces[j].diameter) * 0.055;
+      const horizontalGap = Math.abs(a[0] - b[0]) - (faces[i].diameter + faces[j].diameter) / 2;
+      const verticalGap = Math.abs(a[1] - b[1]) - (faces[i].diameter + faces[j].diameter) / 2;
+      assert.ok(Math.max(horizontalGap, verticalGap) >= requiredGap);
     }
   }
 });

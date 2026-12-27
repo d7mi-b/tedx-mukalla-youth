@@ -3,7 +3,7 @@ import { getMessages, getTimeZone, getTranslations, setRequestLocale } from "nex
 import { notFound } from "next/navigation";
 import { hasSupportedLocale, routing } from "@/i18n/routing";
 import "../globals.css";
-import { getLandingUrl, getLanguageAlternates, siteUrl } from "@/config/site";
+import { getSiteMetadata } from "@/config/site-metadata";
 import { LocaleProviders } from "./providers";
 
 export async function generateMetadata({
@@ -15,40 +15,7 @@ export async function generateMetadata({
   if (!hasSupportedLocale(locale)) notFound();
   const t = await getTranslations({ locale });
   const siteName = t("common.brand");
-  const url = getLandingUrl(locale);
-  const title = `${t("common.title")} | ${siteName}`;
-  const description = t("common.description");
-  const sharingImage = {
-    url: "/assets/social-card.png",
-    type: "image/png",
-    width: 1200,
-    height: 630,
-    alt: siteName,
-  };
-
-  return {
-    metadataBase: new URL(siteUrl),
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      siteName,
-      url,
-      type: "website",
-      images: [sharingImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [sharingImage],
-    },
-    alternates: {
-      canonical: url,
-      languages: getLanguageAlternates(),
-    },
-  };
+  return getSiteMetadata(locale, `${t("common.title")} | ${siteName}`, t("common.description"), siteName);
 }
 
 export function generateStaticParams() {

@@ -13,8 +13,8 @@ import { referenceFrameOptions } from "../lib/reference-frame-options";
 export function JoinInlineFramer({ content }: { content: LandingContent }) {
   const t = useTranslations("framer");
   const zoomId = useId();
-  const framer = useImageFramer(t("downloadFilename"), referenceFrameOptions);
   const [editing, setEditing] = useState(false);
+  const framer = useImageFramer(t("downloadFilename"), { ...referenceFrameOptions, onImageLoaded: () => setEditing(true) });
   const editMode = framer.hasImage && editing;
 
   return (
