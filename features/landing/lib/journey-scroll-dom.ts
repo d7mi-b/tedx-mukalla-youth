@@ -1,6 +1,6 @@
-import { ARTBOARD, clamp, LAST_STAGE, storyPresentation, journeyTravelDistance, type JourneyMotion } from "./journey-motion";
+import { ARTBOARD, clamp, LAST_STAGE, storyPresentation, journeyTravelDistance, type JourneyMotion, type JourneyShore } from "./journey-motion";
 
-export type JourneyViewport = { width: number; height: number };
+export type JourneyViewport = { width: number; height: number; shore?: JourneyShore };
 export type JourneyGeometry = JourneyViewport & { top: number; distance: number; viewportHeight: number; desktop: boolean };
 export const DEFAULT_JOURNEY_VIEWPORT: JourneyViewport = {
   width: ARTBOARD.width,
@@ -9,12 +9,15 @@ export const DEFAULT_JOURNEY_VIEWPORT: JourneyViewport = {
 
 export function measureJourney(track: HTMLElement, stage: HTMLElement, scene: HTMLElement): JourneyGeometry {
   const bounds = track.getBoundingClientRect();
+  const cityWidth = findLayer(scene, 'city')?.offsetWidth ?? 0;
+  const ferryWidth = findLayer(scene, 'ferry')?.offsetWidth ?? 0;
   return {
     top: bounds.top + window.scrollY,
     distance: Math.max(1, bounds.height - stage.clientHeight),
     width: scene.clientWidth,
     height: Math.max(1, scene.clientHeight),
     viewportHeight: stage.clientHeight,
+    shore: cityWidth > 0 && ferryWidth > 0 ? { cityWidth, ferryWidth } : undefined,
     desktop: window.matchMedia("(min-width: 1200px)").matches,
   };
 }

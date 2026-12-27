@@ -29,7 +29,7 @@ export function useJourneyScroll() {
         geometry = measureJourney(track, stage, scene);
         needsMeasurement = false;
       }
-      const { top, distance, width, height, viewportHeight, desktop } = geometry;
+      const { top, distance, width, height, viewportHeight, desktop, shore } = geometry;
       const handoff = journeyHandoff(window.scrollY - top, distance, viewportHeight, desktop);
       if (track.dataset.journeyPin !== handoff.pin) track.dataset.journeyPin = handoff.pin;
       const landingY = handoff.landingY + "px";
@@ -37,7 +37,7 @@ export function useJourneyScroll() {
         stage.style.setProperty("--journey-landing-y", landingY);
       }
       const progress = reducedMotion.matches ? 0 : handoff.progress;
-      const motion = journeyMotion(progress, width, height);
+      const motion = journeyMotion(progress, width, height, shore);
       applyJourneyMotion(layers, motion, progress);
       const percent = Math.round(progress * 100);
       if (lastStage !== motion.stage || lastPercent !== percent || lastWidth !== width || lastHeight !== height) {
@@ -45,7 +45,7 @@ export function useJourneyScroll() {
         lastPercent = percent;
         lastWidth = width;
         lastHeight = height;
-        setView({ progress, width, height });
+        setView({ progress, width, height, shore });
       }
     };
     const requestUpdate = () => {
@@ -71,7 +71,7 @@ export function useJourneyScroll() {
       reducedMotion.removeEventListener("change", requestMeasurement);
     };
   }, []);
-  const motion = journeyMotion(view.progress, view.width, view.height);
+  const motion = journeyMotion(view.progress, view.width, view.height, view.shore);
   const messagePosition = storyMessagePosition(motion.stage, view.width, view.height);
   function goToStage(index: number) {
     const track = trackRef.current;

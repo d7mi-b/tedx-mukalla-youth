@@ -89,3 +89,20 @@ test("ferry visibly travels from the island toward the city on all screen sizes"
     assert.ok(samples[0]-samples.at(-1)>=width*(width<height?0.17:0.28));
   }
 });
+test("the ferry docks at the measured city shoreline on wide and short displays", () => {
+  for (const [width, viewportHeight] of [[1366,768],[1440,900],[1920,1080],[1920,850],[2560,1080],[3440,1440],[3840,2160]]) {
+    const height = viewportHeight - 80;
+    const cityWidth = Math.min(width * 0.44, viewportHeight * 0.66);
+    const ferryWidth = Math.min(width * 0.16, viewportHeight * 0.21);
+    const shore = { cityWidth, ferryWidth };
+    const frames = Array.from({ length: 101 }, (_, i) => journeyMotion(i / 100, width, height, shore));
+    const end = frames.at(-1);
+    assert.ok(end.ferryOffset <= cityWidth + ferryWidth * 0.08 + 0.001);
+    assert.ok(end.ferryOffset - ferryWidth / 2 < cityWidth);
+    assert.ok(frames.every((frame, i) => !i || frame.ferryOffset <= frames[i - 1].ferryOffset + 1e-6));
+    assert.ok(Math.abs(frames[0].ferryOffset - width * 0.73) < 1e-6);
+  }
+  for (const [width, height] of [[320,568],[390,844],[768,1024]]) {
+    assert.ok(Math.abs(journeyMotion(1, width, height).ferryOffset - width * 0.55) < 1e-6);
+  }
+});
