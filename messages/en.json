@@ -45,6 +45,7 @@
     "fileTooLarge": "Choose a photo smaller than 30 MB.",
     "loadError": "Could not load the image. Please try another file.",
     "frameError": "Could not load the frame overlay.",
+    "downloadError": "Could not prepare the image. Please adjust it or choose another photo and try again.",
     "canvasLabel": "Framed profile picture preview",
     "downloadFilename": "tedx-mukalla-framed.png"
   },

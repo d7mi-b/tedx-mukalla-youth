@@ -13,6 +13,7 @@ interface FramerControlsProps {
   variant?: "default" | "landing";
   zoom: number;
   canReset: boolean;
+  downloadReady: boolean;
   onZoomChange: (zoom: number) => void;
   onDownload: () => void;
   onChangePhoto: () => void;
@@ -23,6 +24,7 @@ export function FramerControls({
   variant = "default",
   zoom,
   canReset,
+  downloadReady,
   onZoomChange,
   onDownload,
   onChangePhoto,
@@ -65,6 +67,7 @@ export function FramerControls({
           type="button"
           size="lg"
           onClick={onDownload}
+          disabled={!downloadReady}
           className={cn("min-w-40 flex-1 text-white", isLanding && styles.action, isLanding && styles.download)}
         >
           <Download aria-hidden="true" className="size-4" />

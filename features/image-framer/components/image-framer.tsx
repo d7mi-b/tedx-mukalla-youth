@@ -58,6 +58,7 @@ export default function ImageFramer({ variant = "default" }: { variant?: "defaul
           variant={variant}
           zoom={framer.zoom}
           canReset={framer.canReset}
+          downloadReady={framer.downloadReady}
           onZoomChange={framer.setZoom}
           onDownload={framer.download}
           onChangePhoto={framer.openPicker}

@@ -2,7 +2,7 @@
 .world { position:absolute; inset:auto 0 0; height:17%; }
 .world img { display:block; width:100%; height:auto; }
 .waveLayer { position:absolute; inset-inline:0; bottom:0; overflow:hidden; }
-.waveMover { position:absolute; inset:0 auto 0 0; background-repeat:repeat-x; animation:tide linear infinite; will-change:transform; }
+.waveMover { position:absolute; inset:0 auto 0 0; background-repeat:repeat-x; transform:translate3d(var(--journey-wave-x,0px),0,0); will-change:transform; }
 .island,.city,.ferry,.sun { position:absolute; will-change:transform; }
 .island { right:-1%; bottom:46%; width:min(40vw,55svh); z-index:3; }
 .city { left:0; bottom:72%; width:min(44vw,66svh); z-index:3; }
@@ -15,11 +15,10 @@
 .birdsPair { left:27%; top:13%; }
 .birds { right:13%; top:23%; }
 .birdArt { width:100%; height:auto; animation:drift 13s ease-in-out infinite alternate; }
-@keyframes tide { to { transform:translate3d(var(--wave-travel),0,0); } }
 @keyframes ferryFloat { from { transform:translate3d(0,-3px,0) rotate(-2deg); } to { transform:translate3d(0,4px,0) rotate(2deg); } }
 @keyframes sunSpin { to { transform:rotate(360deg); } }
 @keyframes drift { to { transform:translate3d(10px,-7px,0); } }
-:global([data-journey-pin="after"]) .waveMover,:global([data-journey-pin="after"]) .ferryFloat,:global([data-journey-pin="after"]) .sunArt,:global([data-journey-pin="after"]) .birdArt { animation-play-state:paused; }
+:global([data-journey-pin="after"]) .ferryFloat,:global([data-journey-pin="after"]) .sunArt,:global([data-journey-pin="after"]) .birdArt { animation-play-state:paused; }
 @media (orientation:portrait) {
   .island { width:min(60vw,39svh); bottom:54%; right:-7%; }
   .city { width:59vw; }
@@ -28,4 +27,4 @@
   .birdsPair { display:none; }
   .birds { right:8%; top:13%; width:18vw; }
 }
-@media (prefers-reduced-motion:reduce) { .waveMover,.ferryFloat,.sunArt,.birdArt { animation:none; will-change:auto; } }
+@media (prefers-reduced-motion:reduce) { .waveMover { transform:none; will-change:auto; } .ferryFloat,.sunArt,.birdArt { animation:none; will-change:auto; } }

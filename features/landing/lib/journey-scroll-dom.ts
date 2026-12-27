@@ -1,4 +1,5 @@
 import { ARTBOARD, clamp, LAST_STAGE, storyPresentation, journeyTravelDistance, type JourneyMotion, type JourneyShore } from "./journey-motion";
+import { WAVE_LAYERS, waveOffset } from "./journey-waves-motion";
 
 export type JourneyViewport = { width: number; height: number; shore?: JourneyShore };
 export type JourneyGeometry = JourneyViewport & { top: number; distance: number; viewportHeight: number; desktop: boolean };
@@ -24,6 +25,7 @@ export function measureJourney(track: HTMLElement, stage: HTMLElement, scene: HT
 
 type JourneyLayers = {
   scene: HTMLElement;
+  waves: HTMLElement[];
   island: HTMLElement | null;
   city: HTMLElement | null;
   sun: HTMLElement | null;
@@ -32,13 +34,14 @@ type JourneyLayers = {
   progress: HTMLElement | null;
 };
 
-function findLayer(scene: HTMLElement, layer: keyof Omit<JourneyLayers, "scene">) {
+function findLayer(scene: HTMLElement, layer: keyof Omit<JourneyLayers, "scene" | "waves">) {
   return scene.querySelector<HTMLElement>(`[data-journey-layer="${layer}"]`);
 }
 
 export function collectJourneyLayers(scene: HTMLElement): JourneyLayers {
   return {
     scene,
+    waves: Array.from(scene.querySelectorAll<HTMLElement>("[data-journey-wave]")),
     island: findLayer(scene, "island"),
     city: findLayer(scene, "city"),
     sun: findLayer(scene, "sun"),
@@ -56,6 +59,10 @@ function setMotionProperty(element: HTMLElement | null, name: string, value: str
 
 export function applyJourneyMotion(layers: JourneyLayers, motion: JourneyMotion, progress: number) {
   const story = storyPresentation(motion.position, motion.stage);
+  layers.waves.forEach((wave, index) => {
+    const layer = WAVE_LAYERS[index];
+    if (layer) setMotionProperty(wave, "--journey-wave-x", waveOffset(progress, layer, index) + "px");
+  });
   setMotionProperty(layers.island, "--journey-island-x", motion.islandOffset + "%");
   setMotionProperty(layers.city, "--journey-city-x", motion.cityOffset + "%");
   setMotionProperty(layers.sun, "--journey-sun-x", motion.sunOffsetX + "px");
