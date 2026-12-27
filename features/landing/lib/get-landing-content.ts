@@ -22,6 +22,8 @@ export async function getLandingContent(): Promise<LandingContent> {
     galleryCaption: t("galleryCaption"),
     galleryHarbor: t("galleryHarbor"),
     galleryCoast: t("galleryCoast"),
+    galleryFort: t("galleryFort"),
+    galleryCity: t("galleryCity"),
     galleryPrevious: t("galleryPrevious"),
     galleryNext: t("galleryNext"),
     memory: t("memory"),

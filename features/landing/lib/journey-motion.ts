@@ -19,7 +19,9 @@ export function clamp(value: number, min = 0, max = 1) {
 export function interpolate(a: number, b: number, t: number) {
   return a + (b - a) * t;
 }
-export function journeyMotion(progress: number, width: number, height: number) {
+export type JourneyShore = { cityWidth: number; ferryWidth: number };
+
+export function journeyMotion(progress: number, width: number, height: number, shore?: JourneyShore) {
   const fraction = clamp(progress);
   const position = fraction * LAST_STAGE;
   const voyage = clamp((fraction - 0.04) / 0.92);
@@ -29,6 +31,11 @@ export function journeyMotion(progress: number, width: number, height: number) {
   const widthScale = width / ARTBOARD.width;
   const heightScale = height / ARTBOARD.height;
   const isPortrait = width < height;
+  const cityWidth = shore?.cityWidth ?? Math.min(width * 0.44, height * 0.66);
+  const ferryWidth = shore?.ferryWidth ?? Math.min(width * 0.16, height * 0.21);
+  const approach = clamp((fraction - 0.73) / 0.23);
+  const docking = approach * approach * (3 - 2 * approach);
+  const dockCorrection = isPortrait ? 0 : Math.max(0, width * 0.44 - (cityWidth + ferryWidth * 0.08));
   const scale = Math.max(
     0.01,
     isPortrait ? Math.min(heightScale, Math.max(widthScale, 0.52)) : Math.min(widthScale, heightScale),
@@ -62,7 +69,7 @@ export function journeyMotion(progress: number, width: number, height: number) {
     sunOffsetY: 0.08 * height * fraction,
     islandOffset: 115 * clamp((fraction - 0.10) / 0.30),
     cityOffset: -121 * (1 - clamp((fraction - 0.73) / 0.23)),
-    ferryOffset: width * (0.73 - (isPortrait ? 0.18 : 0.29) * sailed),
+    ferryOffset: width * (0.73 - (isPortrait ? 0.18 : 0.29) * sailed) - dockCorrection * docking,
     ferryLift: interpolate(FERRY_LIFTS[fromStage], FERRY_LIFTS[fromStage + 1], stageProgress) - (height < 800 ? 16 : 0),
   };
 }

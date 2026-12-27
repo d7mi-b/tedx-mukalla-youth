@@ -42,11 +42,12 @@ export function facesMotion(progress: number, width: number, height: number, qui
   const unit = compact ? Math.min(width, height * 0.62, 1640) : originalUnit;
   const poses = compact ? COMPACT_POSES : WIDE_POSES;
   const apart = band(t, 0.82, 0.97);
-  const dim = 1 - band(t, 0.12, 0.22);
+  const backgroundBlend = band(t, 0.12, 0.27);
+  const exitFade = band(t, 0.84, 0.98);
   const wordOpacities = [
-    dim * (1 - 0.8 * band(t, 0.04, 0.115) * (1 - band(t, 0.18, 0.26))),
-    dim * (0.16 + 0.84 * band(t, 0.008, 0.08)),
-    dim * (0.16 + 0.84 * band(t, 0.08, 0.16))
+    lerp(1 - 0.8 * band(t, 0.04, 0.115) * (1 - band(t, 0.18, 0.26)), 0.12, backgroundBlend) * (1 - exitFade),
+    lerp(0.16 + 0.84 * band(t, 0.008, 0.08), 0.20, backgroundBlend) * (1 - exitFade),
+    lerp(0.16 + 0.84 * band(t, 0.08, 0.16), 0.20, backgroundBlend) * (1 - exitFade)
   ];
   const faces = poses.map(([cx, cy, d], index) => {
     const entrance = band(t, ENTRANCES[index], ARRIVALS[index]);
@@ -67,7 +68,7 @@ export function facesMotion(progress: number, width: number, height: number, qui
       y: y - diameter / 2,
       scale: (size / Math.max(1, diameter)) * (1 - 0.58 * u + 0.13 * Math.sin(Math.PI * u)),
       rotation: ROTATIONS[index] * u,
-      opacity: entrance * (1 - 0.925 * band(t, 0.84, 0.98))
+      opacity: entrance * (1 - 0.925 * exitFade)
     };
   });
   const invitationOpacity = band(t, 0.84, 0.97);

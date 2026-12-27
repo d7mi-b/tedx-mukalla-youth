@@ -36,7 +36,7 @@ test("all four faces hold together through a substantial scroll interval", () =>
     const settled = facesMotion(0.56,width,height).faces;
     for (const p of [0.56,0.6,0.65,0.7,0.75,0.8,0.82]) {
       const { faces, invitationOpacity, wordOpacities } = facesMotion(p,width,height);
-      assert.ok(wordOpacities.every(opacity=>opacity===0));
+      assert.ok(wordOpacities.every(opacity => opacity >= 0.11 && opacity <= 0.21));
       assert.ok(faces.every(face => face.opacity === 1));
       assert.equal(invitationOpacity, 0);
       assert.deepEqual(faces, settled);
@@ -81,5 +81,20 @@ test("portrait positions maintain separation across phones, tablets, desktops, a
       const verticalGap = Math.abs(a[1] - b[1]) - (faces[i].diameter + faces[j].diameter) / 2;
       assert.ok(Math.max(horizontalGap, verticalGap) >= requiredGap);
     }
+  }
+});
+test("the background words remain faint behind the portraits and disappear for upload", () => {
+  for (const [width,height] of [[390,844],[768,1024],[1440,1024],[1920,1080]]) {
+    for (const progress of [0.3, 0.56, 0.7, 0.82]) {
+      const motion = facesMotion(progress, width, height);
+      assert.ok(motion.wordOpacities.every(opacity => opacity >= 0.11 && opacity <= 0.21));
+      assert.equal(motion.invitationOpacity, 0);
+    }
+    const during = facesMotion(0.91, width, height);
+    const before = facesMotion(0.82, width, height);
+    assert.ok(during.invitationOpacity > 0);
+    assert.ok(during.wordOpacities.every((opacity, i) => opacity > 0 && opacity < before.wordOpacities[i]));
+    assert.ok(during.faces.every((face, i) => face.opacity < before.faces[i].opacity));
+    assert.ok(facesMotion(1, width, height).wordOpacities.every(opacity => opacity === 0));
   }
 });
