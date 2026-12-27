@@ -14,7 +14,12 @@
 .canvas[hidden], .editCanvas[hidden] { display: none; }
 .editCanvas { touch-action: none; cursor: grab; }
 .textActions button, .zoom button { min-height: 36px; text-decoration: underline; font-size: 13px; }
-.zoom input { width: min(32vw, 180px); accent-color: #ed1535; }
+.zoom input { width: min(32vw, 180px); height: 44px; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.zoom input::-webkit-slider-runnable-track { height: 3px; background: #191f56; border-radius: 2px; }
+.zoom input::-moz-range-track { height: 3px; background: #191f56; border-radius: 2px; }
+.zoom input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 15px; margin-top: -6px; border: 0; background: #ed1535; -webkit-mask: url("/assets/tedx-button.svg") center / 100% 100% no-repeat; mask: url("/assets/tedx-button.svg") center / 100% 100% no-repeat; }
+.zoom input::-moz-range-thumb { width: 28px; height: 15px; border: 0; background: #ed1535; -webkit-mask: url("/assets/tedx-button.svg") center / 100% 100% no-repeat; mask: url("/assets/tedx-button.svg") center / 100% 100% no-repeat; }
+.zoom input:focus-visible { outline: 2px solid #191f56; outline-offset: 3px; border-radius: 6px; }
 .zoom { font-size: 13px; }
 .error { color: #800; font-size: 14px; }
 @media (max-width: 800px) { .description { margin: 1svh 0 2svh; } .editor { gap: 2svh; } }

@@ -19,7 +19,7 @@
   object-fit: contain;
 }
 
-.photoLogo { opacity: 0; pointer-events: none; object-fit: cover; object-position: center 48%; mask: url("/assets/landing/reference/intro-mask.svg") center/contain no-repeat; }
+.photoLogo { opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .introTrack[data-journey-intro="pending"] .logoMotion { opacity: 0; }

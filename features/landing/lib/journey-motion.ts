@@ -22,6 +22,8 @@ export function interpolate(a: number, b: number, t: number) {
 export function journeyMotion(progress: number, width: number, height: number) {
   const fraction = clamp(progress);
   const position = fraction * LAST_STAGE;
+  const voyage = clamp((fraction - 0.04) / 0.92);
+  const sailed = voyage * voyage * (3 - 2 * voyage);
   const fromStage = Math.min(LAST_STAGE - 1, Math.floor(position));
   const stageProgress = position - fromStage;
   const widthScale = width / ARTBOARD.width;
@@ -60,7 +62,7 @@ export function journeyMotion(progress: number, width: number, height: number) {
     sunOffsetY: 0.08 * height * fraction,
     islandOffset: 115 * clamp((fraction - 0.10) / 0.30),
     cityOffset: -121 * (1 - clamp((fraction - 0.73) / 0.23)),
-    ferryOffset: width * (isPortrait ? 0.33 + 0.39 * fraction : 0.52 + 0.02 * fraction),
+    ferryOffset: width * (0.73 - (isPortrait ? 0.18 : 0.29) * sailed),
     ferryLift: interpolate(FERRY_LIFTS[fromStage], FERRY_LIFTS[fromStage + 1], stageProgress) - (height < 800 ? 16 : 0),
   };
 }

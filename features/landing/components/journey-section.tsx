@@ -9,7 +9,6 @@ import { LandingHeader } from "./landing-header";
 import { JourneyBackdrop } from "./journey-backdrop";
 import { JourneyNarrative } from "./journey-narrative";
 import { JourneyProgress } from "./journey-progress";
-import { JourneyMotionControl } from "./journey-motion-control";
 import { JourneyScrollHint } from "./journey-scroll-hint";
 
 export function JourneySection({ content }: { content: LandingContent }) {
@@ -22,7 +21,6 @@ export function JourneySection({ content }: { content: LandingContent }) {
         <LandingHeader content={content} />
         <div ref={sceneRef} className={`${styles.scene} relative min-h-0 flex-1 overflow-hidden`}>
           <JourneyBackdrop motion={motion} />
-          <JourneyMotionControl />
           <JourneyNarrative
             content={content}
             stage={stage}

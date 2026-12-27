@@ -43,7 +43,6 @@
 .controls button:hover { color: #761113; background: white; }
 .controls button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 .pattern { margin: 6vw auto 3vw; width: min(84%, 1420px); }
-:global(html[data-landing-motion-paused="true"]) .galleryBoat { animation-play-state: paused; }
 @media(max-width: 1000px) { .album { width: 75%; } }
 @media(max-width: 800px) {
   .section { padding: 80px 0 48px; }

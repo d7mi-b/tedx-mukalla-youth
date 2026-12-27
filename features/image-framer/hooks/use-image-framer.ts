@@ -13,10 +13,10 @@ import {
 
 export type ImageFramerError = "invalidFile" | "loadError" | "frameError" | "fileTooLarge" | null;
 
-export type ImageFramerOptions = { canvasSize?: number; frameSrc?: string; clipPath?: string; maxFileBytes?: number; acceptedTypes?: string[] };
+export type ImageFramerOptions = { canvasSize?: number; frameSrc?: string; clipPath?: string; maxFileBytes?: number; acceptedTypes?: string[]; onImageLoaded?: () => void; downloadWithoutClip?: boolean; downloadFrameSrc?: string };
 
 export function useImageFramer(downloadFilename: string, options: ImageFramerOptions = {}) {
-  const { canvasSize = CANVAS_SIZE, frameSrc = FRAME_SRC, clipPath, maxFileBytes, acceptedTypes } = options;
+  const { canvasSize = CANVAS_SIZE, frameSrc = FRAME_SRC, clipPath, maxFileBytes, acceptedTypes, onImageLoaded, downloadWithoutClip = false, downloadFrameSrc = frameSrc } = options;
   const [hasImage, setHasImage] = useState(false);
   const [frameReady, setFrameReady] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -28,6 +28,7 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const baseImgRef = useRef<HTMLImageElement | null>(null);
   const frameImgRef = useRef<HTMLImageElement | null>(null);
+  const exportFrameImgRef = useRef<HTMLImageElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const panStartRef = useRef<{
     clientX: number;
@@ -39,10 +40,13 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
   useEffect(() => {
     let active = true;
 
-    loadImage(frameSrc)
-      .then((frame) => {
+    const previewFrame = loadImage(frameSrc);
+    const downloadFrame = downloadFrameSrc === frameSrc ? previewFrame : loadImage(downloadFrameSrc);
+    Promise.all([previewFrame, downloadFrame])
+      .then(([frame, exportFrame]) => {
         if (!active) return;
         frameImgRef.current = frame;
+        exportFrameImgRef.current = exportFrame;
         setFrameReady(true);
       })
       .catch(() => {
@@ -52,7 +56,7 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
     return () => {
       active = false;
     };
-  }, [frameSrc]);
+  }, [frameSrc, downloadFrameSrc]);
 
   useEffect(() => {
     return () => {
@@ -95,6 +99,7 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
       baseImgRef.current = img;
       setView(INITIAL_VIEW);
       setHasImage(true);
+      onImageLoaded?.();
     } catch {
       URL.revokeObjectURL(nextUrl);
       setError("loadError");
@@ -200,10 +205,21 @@ export function useImageFramer(downloadFilename: string, options: ImageFramerOpt
       setError(null);
     },
     download: () => {
-      if (!canvasRef.current || !hasImage) return;
+      if (!hasImage || !baseImgRef.current || !exportFrameImgRef.current) return;
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = canvasSize;
+      exportCanvas.height = canvasSize;
+      renderFramedCanvas(
+        exportCanvas,
+        baseImgRef.current,
+        exportFrameImgRef.current,
+        view,
+        canvasSize,
+        downloadWithoutClip ? undefined : clipPath
+      );
       const link = document.createElement("a");
       link.download = downloadFilename;
-      link.href = canvasRef.current.toDataURL("image/png");
+      link.href = exportCanvas.toDataURL("image/png");
       link.click();
     },
   };

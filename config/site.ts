@@ -1,8 +1,10 @@
 import { routing, type Locale } from "@/i18n/routing";
 
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "http://localhost:3000";
+const productionUrl = "https://www.tedxmukallayouth.com";
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+export const siteUrl = !configuredUrl || configuredUrl === "https://tedxmukallayouth.com"
+  ? productionUrl
+  : configuredUrl;
 
 export function getLocalizedUrl(locale: Locale, path = "/"): string {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
@@ -28,8 +30,8 @@ export const siteContact = {
 export const socialProfiles = [
   { platform: "instagram", href: "https://www.instagram.com/tedxmukallayouth/" },
   { platform: "facebook", href: "https://www.facebook.com/Tedxmukallayouth/" },
-  { platform: "linkedin", href: "" },
-  { platform: "x", href: "" },
+  { platform: "linkedin", href: "https://www.linkedin.com/company/tedxmukallayouth/" },
+  { platform: "x", href: "https://x.com/tedxmukallayout" },
   { platform: "youtube", href: "https://www.youtube.com/@tedxmukallayouth" },
-  { platform: "tiktok", href: "" },
+  { platform: "tiktok", href: "https://www.tiktok.com/@tedxmukallayouth" },
 ].filter(({ href }) => href);
