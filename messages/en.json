@@ -94,6 +94,9 @@
     "followDescription": "Follow us for event news, speakers, and journey details.",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
+    "playAudio": "Play audio",
+    "pauseAudio": "Pause audio",
+    "audioError": "Couldn't play audio. Please try again.",
     "faces": {
       "headline": "Every face has a story.",
       "subline": "And every story has an idea worth crossing.",
